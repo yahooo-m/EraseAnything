@@ -1,16 +1,16 @@
 [
   {
-    "id": "mirror",
+    "id": "bedside-lamp",
     "title": "The bedside lamp",
     "description": "The lamp disappears from the cabinet, and its warm glow fades from the wall. The picture frame and cabinet handles stay in place.",
     "category": "Object + lighting",
     "cue": "Mask guided",
     "cue_example": "Remove the bedside lamp.",
     "cue_type": "Object mask",
-    "split": 64,
+    "split": 33,
     "pair": {
-      "video": "mirror.mp4",
-      "poster": "mirror.webp",
+      "video": "bedside-lamp.mp4",
+      "poster": "bedside-lamp.webp",
       "video_sha256": "f6a655f38203f945c83a9750794e0724cbcfdb9ad58589b11417692f989a9035",
       "poster_sha256": "dfb4edd89e7ffa9c23f8873642c1c8c464396cdc5a56ff7e8773c5565664c729",
       "dimensions": [

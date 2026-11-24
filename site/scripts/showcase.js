@@ -1,12 +1,12 @@
 const showcaseExamples = [
   {
-    "id": "plaza",
-    "title": "The plaza walker",
-    "description": "Paving and the facade appear behind the walking figure.",
-    "category": "Object removal",
+    "id": "bedside-lamp",
+    "title": "The bedside lamp",
+    "description": "The lamp disappears from the cabinet, and its warm glow fades from the wall. The picture frame and cabinet handles stay in place.",
+    "category": "Object + lighting",
     "group": "object",
-    "path": "./assets/collection/plaza",
-    "split": 52
+    "path": "./assets/showcase/bedside-lamp",
+    "split": 33
   },
   {
     "id": "workbench",
@@ -36,13 +36,13 @@ const showcaseExamples = [
     "split": 56
   },
   {
-    "id": "mirror",
-    "title": "The bedside lamp",
-    "description": "The lamp disappears from the cabinet, and its warm glow fades from the wall. The picture frame and cabinet handles stay in place.",
-    "category": "Object + lighting",
+    "id": "plaza",
+    "title": "The plaza walker",
+    "description": "Paving and the facade appear behind the walking figure.",
+    "category": "Object removal",
     "group": "object",
-    "path": "./assets/showcase/mirror",
-    "split": 64
+    "path": "./assets/collection/plaza",
+    "split": 52
   },
   {
     "id": "japanese",

@@ -191,6 +191,7 @@ function makeCard(example) {
   const card = document.createElement('button');
   card.type = 'button';
   card.className = 'gallery-card';
+  card.id = 'clip-' + example.id;
   card.dataset.case = example.id;
   card.dataset.path = example.path;
   card.setAttribute('aria-haspopup','dialog');
