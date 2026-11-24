@@ -1,91 +1,7 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const narrowScreen = window.matchMedia('(max-width: 680px)');
-const reel = document.querySelector('#reel-video');
-const reelFrame = document.querySelector('#reel-frame');
-const reelPlay = document.querySelector('#reel-play');
-const reelSeek = document.querySelector('#reel-seek');
-const reelClock = document.querySelector('#reel-clock');
 const clipDialog = document.querySelector('#clip-dialog');
 const filmDialog = document.querySelector('#film-dialog');
 const film = document.querySelector('#film-video');
-const stacked = document.createElement('canvas');
-stacked.width = 640;
-stacked.height = 720;
-stacked.setAttribute('aria-hidden', 'true');
-reelFrame.insertBefore(stacked, reel.nextSibling);
-const stackedContext = stacked.getContext('2d', {alpha:false});
-let scenePoster;
-let reelTick;
-let wantsReel = !reducedMotion.matches;
-let reelVisible = false;
-
-function drawStacked() {
-  if (!narrowScreen.matches || !stackedContext) return;
-  const source = reel.readyState >= 2 ? reel : scenePoster;
-  if (!source || (!source.videoWidth && !source.naturalWidth)) return;
-  const w = (source.videoWidth || source.naturalWidth) / 2;
-  const h = source.videoHeight || source.naturalHeight;
-  stackedContext.drawImage(source, 0, 0, w, h, 0, 0, 640, 360);
-  stackedContext.drawImage(source, w, 0, w, h, 0, 360, 640, 360);
-  reelFrame.classList.add('stacked');
-}
-function updateLayout() {
-  reelFrame.classList.toggle('stacked', narrowScreen.matches && Boolean(stackedContext));
-  drawStacked();
-}
-function loadScenePoster() {
-  scenePoster = new Image();
-  scenePoster.onload = drawStacked;
-  scenePoster.src = reel.poster;
-}
-function repaintStack() {
-  cancelAnimationFrame(reelTick);
-  drawStacked();
-  if (!reel.paused && narrowScreen.matches) reelTick = requestAnimationFrame(repaintStack);
-}
-function reelState() {
-  const playing = !reel.paused;
-  reelPlay.dataset.playing = String(playing);
-  reelPlay.setAttribute('aria-label', playing ? 'Pause featured clip' : 'Play featured clip');
-  repaintStack();
-}
-function reconcileReel() {
-  if (wantsReel && reelVisible && !document.hidden && !document.querySelector('dialog[open]')) {
-    if (reel.paused) reel.play().catch(() => {});
-  } else {
-    reel.pause();
-  }
-}
-function reelTime() {
-  const current = reel.currentTime || 0;
-  reelClock.textContent = '0:' + String(Math.floor(current)).padStart(2, '0');
-  reelSeek.value = reel.duration > 0 ? current / reel.duration * 100 : 0;
-  reelSeek.setAttribute('aria-valuetext', current.toFixed(1) + ' seconds');
-}
-reel.addEventListener('ended', () => {
-  wantsReel = false;
-  reelPlay.setAttribute('aria-label', 'Replay featured clip');
-});
-reelPlay.addEventListener('click', () => {
-  if (reel.ended) reel.currentTime = 0;
-  wantsReel = reel.paused;
-  reconcileReel();
-});
-reelSeek.addEventListener('input', () => { if (Number.isFinite(reel.duration)) reel.currentTime = reelSeek.value / 100 * reel.duration; });
-reel.addEventListener('timeupdate', reelTime);
-reel.addEventListener('loadeddata', drawStacked);
-reel.addEventListener('seeked', drawStacked);
-reel.addEventListener('play', reelState);
-reel.addEventListener('pause', reelState);
-narrowScreen.addEventListener('change', () => { updateLayout(); repaintStack(); });
-reducedMotion.addEventListener('change', () => { wantsReel = !reducedMotion.matches; reconcileReel(); });
-document.addEventListener('visibilitychange', reconcileReel);
-new IntersectionObserver(entries => {
-  reelVisible = entries[0].isIntersecting;
-  reconcileReel();
-}, {threshold:.15}).observe(reelFrame);
-loadScenePoster();
-updateLayout();
 
 const canvas = document.querySelector('#compare-canvas');
 const canvasContext = canvas.getContext('2d', {alpha:false});
@@ -150,7 +66,6 @@ function openClip(example) {
   status.textContent = '';
   moveDivider(example.split);
   clipDialog.showModal();
-  reconcileReel();
   if (!reducedMotion.matches) playComparison();
 }
 function paintMovingClip() {
@@ -170,7 +85,7 @@ slider.addEventListener('pointerdown', () => cancelAnimationFrame(revealFrame));
 slider.addEventListener('input', () => { cancelAnimationFrame(revealFrame); moveDivider(Number(slider.value)); });
 document.querySelector('#reveal-comparison').addEventListener('click', runReveal);
 playButton.addEventListener('click', () => { if (video.paused) playComparison(); else video.pause(); });
-clipDialog.addEventListener('close', () => { cancelAnimationFrame(revealFrame); video.pause(); reconcileReel(); });
+clipDialog.addEventListener('close', () => { cancelAnimationFrame(revealFrame); video.pause(); });
 
 let previewCard;
 function stopPreview() {
@@ -258,10 +173,9 @@ document.querySelector('#open-film').addEventListener('click', event => {
   event.preventDefault();
   if (!film.hasAttribute('src')) film.src = event.currentTarget.href;
   filmDialog.showModal();
-  reconcileReel();
   film.play().catch(() => {});
 });
-filmDialog.addEventListener('close', () => { film.pause(); reconcileReel(); });
+filmDialog.addEventListener('close', () => { film.pause(); });
 for (const dialog of document.querySelectorAll('dialog')) {
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;

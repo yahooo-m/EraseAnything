@@ -1,0 +1,130 @@
+{
+  "source": "Tencent Video, Natural High Season 4, episode 1 preview",
+  "source_url": "https://www.youtube.com/watch?v=P0njSUp1WGs",
+  "source_frame_indexing": "Zero-based; end frame and end time are exclusive.",
+  "layout": "Synchronized uncut source at left and direct model output at right. Each panel displays its complete original field of view at 960 × 540 and 25 fps.",
+  "instruction": "Erase all superimposed broadcast graphics throughout the video, including dialogue subtitles, speaker labels, pop-up captions, and the corner program logo. Reconstruct the scene behind these overlays. Preserve the people, their clothing, the physical set, and text actually printed on objects or signs in the scene.",
+  "model": "EraseAnything",
+  "task": "overlay",
+  "manual_mask": false,
+  "sampling_steps": 4,
+  "seed": 42,
+  "model_resolution": [
+    1024,
+    576
+  ],
+  "clips": [
+    {
+      "id": "forest-sign",
+      "video": "forest-sign.mp4",
+      "poster": "forest-sign.webp",
+      "scene": "Two guests talk beside a wooden sign in daylight. Speaker labels, dialogue subtitles, and the corner show logo disappear while the lettering printed on the sign remains visible.",
+      "input_clip_frames": [
+        7044,
+        7126
+      ],
+      "model_output_frames": [
+        5,
+        81
+      ],
+      "source_program_frames": [
+        7049,
+        7125
+      ],
+      "program_time_seconds": [
+        281.96,
+        285.0
+      ],
+      "fps": 25,
+      "frames": 76,
+      "poster_program_frame": 7073,
+      "source_file_sha256": "13a09dbb6a7fc9f3c1725374e9a774b47663a4a0e4a601ed15b18e24d78691ff",
+      "prediction_file_sha256": "84dc4f02a25bdc12592055ce8d4ff09c34291dbb77406dcfdcb403487dff5116",
+      "video_sha256": "ad70c68482324a5bae9f0a3b4de7f3909776e61111c9c1e45095c6e1107e5c99"
+    },
+    {
+      "id": "backstage-dialogue",
+      "video": "backstage-dialogue.mp4",
+      "poster": "backstage-dialogue.webp",
+      "scene": "A white lower-third changes over a moving group in dark shirts. It is removed across both lines of dialogue.",
+      "input_clip_frames": [
+        3023,
+        3138
+      ],
+      "model_output_frames": [
+        3,
+        113
+      ],
+      "source_program_frames": [
+        3026,
+        3136
+      ],
+      "program_time_seconds": [
+        121.04,
+        125.44
+      ],
+      "fps": 25,
+      "frames": 110,
+      "poster_program_frame": 3088,
+      "source_file_sha256": "ef9f3a786c226f64eb606147d14b2c76e433a88e09c37a2459cd91c353ba1fea",
+      "prediction_file_sha256": "e5c45c0ce6b34e923b4763527603b0464eeb0aa6869680059980bb6150837ded",
+      "video_sha256": "c53d5fc7469f4f05858c065afa0dfce04a9ba5f86a7e11ee1e31826687ec829d"
+    },
+    {
+      "id": "night-conversation",
+      "video": "night-conversation.mp4",
+      "poster": "night-conversation.webp",
+      "scene": "A group talks beside an illuminated sign at night. The dialogue strip and corner show logo disappear while the sign remains visible.",
+      "input_clip_frames": [
+        7126,
+        7224
+      ],
+      "model_output_frames": [
+        1,
+        49
+      ],
+      "source_program_frames": [
+        7127,
+        7175
+      ],
+      "program_time_seconds": [
+        285.08,
+        287.0
+      ],
+      "fps": 25,
+      "frames": 48,
+      "poster_program_frame": 7148,
+      "source_file_sha256": "2ccf474685b54604d6fcc2bd46cfa90333118b3f54a9d4c591cb155c94683306",
+      "prediction_file_sha256": "023004172d8a78f12346b760dfc493db415e2077117fad3fe69c65a41fccdb30",
+      "video_sha256": "237d9b3325891f60bbc552dff64474efb2c473c9a47e8b1f9296e77269c33de0"
+    },
+    {
+      "id": "group-huddle",
+      "video": "group-huddle.mp4",
+      "poster": "group-huddle.webp",
+      "scene": "A low-angle camera looks up into a circle of faces. A lower-third, a handwritten side caption, and animated central titles appear in sequence and are removed.",
+      "input_clip_frames": [
+        156,
+        345
+      ],
+      "model_output_frames": [
+        14,
+        175
+      ],
+      "source_program_frames": [
+        170,
+        331
+      ],
+      "program_time_seconds": [
+        6.8,
+        13.24
+      ],
+      "fps": 25,
+      "frames": 161,
+      "poster_program_frame": 238,
+      "source_file_sha256": "4af916d49e3e6dbe21c0d76a9bd847f322093e1fdcbe498f4e463717e4e399be",
+      "prediction_file_sha256": "09baeeea16f544d6ab73a496a65ec506bc97c11d4c306edabe72e011bdbaf827",
+      "video_sha256": "f939bc302bb19c94ed45753405c4390e268eb8d5d26d225a32c9831132492328"
+    }
+  ]
+}

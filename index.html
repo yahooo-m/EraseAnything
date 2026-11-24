@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f8ff">
+  <meta name="theme-color" content="#0d1018">
   <meta name="description" content="EraseAnything is a unified video eraser for mask-guided object removal and instruction-only overlay removal. Explore real comparisons, the method, and EraseKeep-Bench.">
   <title>EraseAnything · A Unified Video Eraser</title>
   <link rel="icon" href="./assets/figures/icon.webp" type="image/webp">
@@ -11,13 +11,16 @@
   <link rel="stylesheet" href="./screening.css?v=4">
   <link rel="stylesheet" href="./results.css?v=4">
   <link rel="stylesheet" href="./qualitative-results.css?v=4">
+  <link rel="stylesheet" href="./theater.css?v=5">
+  <link rel="stylesheet" href="./nocturne.css?v=5">
+  <script defer src="./reel.js?v=5"></script>
   <script defer src="./score-data-object.js?v=4"></script>
   <script defer src="./score-data-overlay.js?v=4"></script>
   <script defer src="./score-data-studies.js?v=4"></script>
   <script defer src="./results.js?v=4"></script>
   <script defer src="./qualitative-results.js?v=4"></script>
   <script src="./showcase.js?v=3" defer></script>
-  <script src="./script.js?v=4" defer></script>
+  <script src="./script.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -26,42 +29,64 @@
     <div class="container header-inner">
       <a class="brand" href="#top"><img src="./assets/figures/mascot.webp" alt="" width="32" height="32">EraseAnything</a>
       <nav aria-label="Project">
-        <a href="#examples">Examples</a><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#citation">Citation</a>
+        <a href="#demo">Showreel</a><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#citation">Citation</a>
       </nav>
-      <details class="mobile-sections"><summary>Sections</summary><nav aria-label="Mobile project sections"><a href="#examples">Examples</a><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#citation">Citation</a></nav></details>
+      <details class="mobile-sections"><summary>Sections</summary><nav aria-label="Mobile project sections"><a href="#demo">Showreel</a><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#citation">Citation</a></nav></details>
       <a class="header-cite" href="https://github.com/yahooo-m/EraseAnything">GitHub</a>
     </div>
   </header>
 
   <main id="main">
     <section class="intro" id="top" aria-labelledby="project-title">
-      <div class="field-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="container">
-        <div class="masthead">
-          <h1 id="project-title">EraseAnything</h1>
+      <div class="mast-surface">
+        <div class="poster-landscape" aria-hidden="true">
+          <div class="poster-cell"><img src="./assets/featured-results/cinematic-stage.webp" alt="" width="1920" height="1080"><div class="poster-selection"></div><div class="poster-result"></div><span class="poster-sweep"></span></div>
+        </div>
+        <div class="container masthead">
+          <h1 id="project-title">Erase<span>Anything</span></h1>
           <p class="subtitle">A Unified Video Eraser for Objects and Overlays</p>
           <div class="credits" aria-label="Authors and affiliations">
             <p class="authors"><a href="https://openreview.net/profile?id=~Deshui_Miao1">Deshui Miao<sup>1</sup></a><a href="https://openreview.net/profile?id=~Yun_Pei1">Yun Pei<sup>2</sup></a><a href="https://openreview.net/profile?id=~Xingsen_Huang1">Xingsen Huang<sup>3</sup></a><a href="https://openreview.net/profile?id=~Haijun_Zhang1">Haijun Zhang<sup>1</sup></a><a href="https://openreview.net/profile?id=~Xin_Li24">Xin Li<sup>4</sup></a><a href="https://openreview.net/profile?id=~Ming-Hsuan_Yang1">Ming-Hsuan Yang<sup>5,6</sup></a></p>
             <p class="affiliations"><span><sup>1</sup> Harbin Institute of Technology, Shenzhen</span><span><sup>2</sup> Sun Yat-sen University, Shenzhen Campus</span><span><sup>3</sup> Hainan University</span><span><sup>4</sup> Peng Cheng Laboratory</span><span><sup>5</sup> University of California, Merced</span><span><sup>6</sup> Google</span></p>
           </div>
           <div class="resource-links">
-            <a class="pill active" href="#examples"><span class="icon-grid" aria-hidden="true"></span>Examples</a>
+            <a class="pill active" href="#demo"><span class="icon-grid" aria-hidden="true"></span>Showreel</a>
             <a class="pill" id="open-film" href="./assets/film/research-film.mp4"><span class="play-icon" aria-hidden="true"></span>Project film</a>
-            <a class="pill" href="#method"><span class="icon-layers" aria-hidden="true"></span>Method</a>
+            <a class="pill" href="#results">Results</a>
           </div>
         </div>
-        <figure class="premiere" id="demo" aria-labelledby="premiere-title">
-          <div class="premiere-rim"><div class="reel-frame" id="reel-frame">
-            <video id="reel-video" muted playsinline preload="metadata" poster="./assets/premiere/poolside-dialogue.webp" src="./assets/premiere/poolside-dialogue.mp4" aria-label="Poolside dialogue. Synchronized original footage and EraseAnything output."></video>
-            <div class="reel-tags" aria-hidden="true"><span>Original</span><span>EraseAnything</span></div>
-          </div></div>
-          <figcaption class="reel-footer">
-            <div class="reel-info"><span class="reel-kicker">Broadcast overlay removal</span><h2 id="premiere-title">Natural High <em>S4</em><span lang="zh-Hans">现在就出发4</span></h2></div>
-            <span class="shot-name">Poolside dialogue <span>2.24 s</span></span>
-            <div class="reel-transport"><button type="button" id="reel-play" aria-label="Play featured clip"><span class="play-icon" aria-hidden="true"></span></button><input id="reel-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Featured clip position"><span id="reel-clock">0:00</span></div>
+        <button type="button" id="poster-action" class="poster-action" hidden>Erase player &amp; ball</button>
+      </div>
+      <div class="container theater-container">
+        <figure class="screening-deck" id="demo" aria-labelledby="premiere-title">
+          <figcaption class="deck-header">
+            <div><p id="scene-category">Natural High S4 · 现在就出发4</p><h2 id="premiere-title">Circle of faces</h2></div>
+            <div class="stage-modes" aria-label="Comparison layout" role="group">
+              <button type="button" data-mode="pair" aria-pressed="true">Side by side</button>
+              <button type="button" data-mode="wipe" aria-pressed="false">Wipe</button>
+            </div>
           </figcaption>
+          <div class="scene-rail" id="scene-rail" role="group" aria-label="Choose a scene"></div>
+          <div class="stage-well">
+            <div class="projection" id="reel-frame" data-layout="pair">
+              <video id="reel-video" muted playsinline preload="metadata" controls poster="./assets/headliners/group-huddle.webp" src="./assets/headliners/group-huddle.mp4" aria-label="Synchronized footage and EraseAnything output."></video>
+              <canvas id="reel-canvas" width="960" height="540" aria-hidden="true" hidden></canvas>
+              <div class="screen-labels" aria-hidden="true"><span>Original</span><span>EraseAnything</span></div>
+              <div class="wipe-mark" hidden aria-hidden="true"><span>‹ ›</span></div>
+              <input id="wipe-position" type="range" min="0" max="100" value="50" aria-label="Original and result divider" hidden>
+            </div>
+          </div>
+          <div class="deck-controls">
+            <button type="button" id="reel-play" aria-label="Play showreel"><span aria-hidden="true"></span></button>
+            <label class="sr-only" for="reel-seek">Featured clip position</label>
+            <input id="reel-seek" type="range" min="0" max="100" step=".1" value="0">
+            <span id="reel-clock">0:00</span>
+            <button id="loop-scene" type="button" aria-pressed="false" aria-label="Loop the selected scene">Loop scene</button>
+            <span class="scene-position" id="scene-position"></span>
+            <button type="button" id="previous-scene" aria-label="Previous scene">‹</button><button type="button" id="next-scene" aria-label="Next scene">›</button>
+          </div>
         </figure>
-        <div class="reel-caption"><p id="scene-note">Two lines of dialogue appear in succession over the moving water. Compare the surface beneath the speaker’s name and subtitles.</p><a href="https://www.youtube.com/watch?v=P0njSUp1WGs">Source · Tencent Video</a></div>
+        <div class="deck-caption"><p id="scene-note">The caption bar gives way to large lettering across the sky. Watch the faces around the edge of the frame.</p><a id="scene-source" href="https://www.youtube.com/watch?v=P0njSUp1WGs">Source · Tencent Video</a></div>
       </div>
     </section>
 

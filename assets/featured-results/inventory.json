@@ -1,0 +1,89 @@
+{
+  "description": "Direct frame-matched excerpts. Native frame rate, full image area, no retiming. Each panel is scaled to 960 × 540.",
+  "clips": [
+    {
+      "id": "sunset-football",
+      "title": "Football at sunset",
+      "category": "Mask-guided object removal",
+      "observation": "The footballer and ball disappear as the distant players and sunset remain in view.",
+      "video": "sunset-football.mp4",
+      "poster": "sunset-football.webp",
+      "layouts": "synchronized original on left, prediction on right",
+      "fps": "25/1",
+      "frames": 210,
+      "duration_seconds": 8.4,
+      "first_archive_frame": 0,
+      "end_archive_frame_exclusive": 210,
+      "poster_archive_frame": 8,
+      "archive_input": "promo_v2/public/media/sam-football-source.mp4",
+      "archive_result": "promo_v2/public/media/sam-football-result.mp4",
+      "archive_dimensions": [
+        1920,
+        1080
+      ],
+      "archive_catalog": "promo_v2/public/media/sam-football-manifest.json",
+      "video_sha256": "e6016c37eda847c0601dfb1ce13a7b3e52ac5d3792cc874e9c06068ab04a2315",
+      "poster_sha256": "f1d0baf3ff3dee4b997047f27ff1b98f414af28beccd3a7a84a1246c50644855"
+    },
+    {
+      "id": "plaza-walker",
+      "title": "Crossing the plaza",
+      "category": "Mask-guided object removal",
+      "observation": "The foreground walker disappears, revealing the paving pattern and building facade.",
+      "video": "plaza-walker.mp4",
+      "poster": "plaza-walker.webp",
+      "layouts": "synchronized original on left, prediction on right",
+      "fps": "30000/1001",
+      "frames": 120,
+      "duration_seconds": 4.004,
+      "first_archive_frame": 0,
+      "end_archive_frame_exclusive": 120,
+      "poster_archive_frame": 33,
+      "archive_input": "film_20261123_v8/public/media/wall-source.mp4",
+      "archive_result": "film_20261123_v8/public/media/wall-result.mp4",
+      "archive_dimensions": [
+        1920,
+        1080
+      ],
+      "archive_catalog": "film_20261123_v8/public/media/wall-native-provenance.json",
+      "video_sha256": "6a1903254df3baf25859f937c17cccab4e84ea48e50f583982b03a782dde940b",
+      "poster_sha256": "4a516e1d49d4ffef0c60a6d97c9724869ec9de166d3232c66c28b68c53743c48"
+    },
+    {
+      "id": "english-workbench",
+      "title": "English overlays on a workbench",
+      "category": "Instruction-only overlay removal",
+      "observation": "Compare the English lower third with the changing instructions displayed on the device.",
+      "video": "english-workbench.mp4",
+      "poster": "english-workbench.webp",
+      "layouts": "synchronized original on left, prediction on right",
+      "fps": "23017/768",
+      "frames": 139,
+      "duration_seconds": 4.637963,
+      "first_archive_frame": 37,
+      "end_archive_frame_exclusive": 176,
+      "poster_archive_frame": 96,
+      "archive_input": "film_20261123_v8/public/media/application/english-workbench-source.mp4",
+      "archive_result": "film_20261123_v8/public/media/application/english-workbench-result.mp4",
+      "archive_dimensions": [
+        1280,
+        720
+      ],
+      "archive_catalog": "film_20261123_v8/public/media/application/pair-provenance.json",
+      "video_sha256": "a3e7020c75e021f5a209c8810e1236780bc81634e4b8c566e6ef632a87b6cbe3",
+      "poster_sha256": "8246278e9f8d71bd871c63c2204f7c391c988cccfaa8cbe76332c16b284b1429"
+    }
+  ],
+  "stage_still": {
+    "file": "cinematic-stage.webp",
+    "source": "promo_v2/public/media/sam-football-source.mp4",
+    "frame_zero_based": 8,
+    "width": 1920,
+    "height": 1080,
+    "paired_result_file": "cinematic-result.webp",
+    "paired_result_source": "promo_v2/public/media/sam-football-result.mp4",
+    "selection_file": "cinematic-selection.png",
+    "selection_source": "promo_v2/public/media/sam-football-mask.mp4",
+    "selection_render": "Thresholded frame 8 selection mask, tinted with a contour for display."
+  }
+}
