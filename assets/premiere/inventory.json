@@ -22,9 +22,9 @@
       "video_time_base": "1/12800",
       "first_pts_seconds": 0.0,
       "last_pts_seconds": 2.2,
-      "layout": "Synchronized source on the left and recorded model output on the right. Both use the full frame scaled to 960 by 540.",
-      "sha256_video": "58be8a1f6c1bbd2161098ab81185159eab317b28c953108e1dd3987cf35cb35b",
-      "sha256_poster": "968499b53c721ee5b9beeb929e81f717c297e6089f43bcb9c6e1fb80cb021dcb"
+      "layout": "Synchronized source on the left and recorded model output on the right. Both use the full frame scaled to 640 by 360.",
+      "sha256_video": "6c5086a817a9cc6eacdff0ac56273624b569b810a32f3b1d82ba6ff8d001dc34",
+      "sha256_poster": "4c8280fa3aa9cf63178948c8c3512c52ef62b99b1f4e7a20bea6a2f8a6693566"
     }
   ]
 }

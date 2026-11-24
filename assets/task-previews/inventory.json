@@ -12,7 +12,7 @@
       "fps": "24000/1001",
       "view": "full frame",
       "note": "Two-line English dialogue over the kitchen counter.",
-      "video_sha256": "7e96d82bb47ea3b5c7e8bb290f63e40a6ae1d2c7885d8945e49c221dfedb580f",
+      "video_sha256": "da9d63c27d5f783a95b3648e5c37a470ebd9233fde7591bb5ead2c906324c91e",
       "poster_sha256": "706c2e1300bae51d59c7e0e5657b41ed00d2b3a833258df15b85d602baf5c526"
     },
     {
@@ -26,7 +26,7 @@
       "fps": "25",
       "view": "crop=trunc(iw*.62/2)*2:trunc(ih*.62/2)*2:iw-ow:0",
       "note": "The top-right television logo over the garden foliage.",
-      "video_sha256": "15acb69d9b713ef6a863017b67dbf836c4378386b71ef417758f486932cb94b4",
+      "video_sha256": "3ed31f4ac4c8908a01e8b3583edd0e88dc372427f2eeeaff1b2f49e12bc906a7",
       "poster_sha256": "18b0bac4317f316b979b85deb19e060c90da097b8e2d420beed09b201928a8dd"
     },
     {
@@ -40,7 +40,7 @@
       "fps": "24000/1001",
       "view": "crop=trunc(iw*.58/2)*2:trunc(ih*.58/2)*2:(iw-ow)/2:(ih-oh)/2",
       "note": "Translucent lettering crosses the drawing as the pencil moves.",
-      "video_sha256": "e70a283a4db9d82792c3f95341647f4d02c2a85b000013630a8d18ed82f42e53",
+      "video_sha256": "870c812d90623420e342884d500bc6a56a0c66da814657cc1f4d8f2a7b037c9e",
       "poster_sha256": "4048c39bfbc6b1962d811c1d5c7590851f9e3e633af85b6888c37683bf86036f"
     },
     {
@@ -54,7 +54,7 @@
       "fps": "25",
       "view": "full frame",
       "note": "A dark lower-third strip covers the speaker’s shirt.",
-      "video_sha256": "05127953f4698e82f6353918cbea88f8d5b7fe579652e68d7466bb7868926e50",
+      "video_sha256": "8c7268dd9c4d54bc6a29f40fd53738f9ae27db9323e602ca86211fb0be4efd18",
       "poster_sha256": "e8c7a372632f3f139dd515785f2eac75afacd8f38e11e2f7d6df634196848841"
     },
     {
@@ -68,7 +68,7 @@
       "fps": "25",
       "view": "full frame",
       "note": "A clean input with no overlay to erase.",
-      "video_sha256": "8172c80b20af1551234f3412715590ee7f3e2f9d77da5164c96f18e505a61cbc",
+      "video_sha256": "2d30eaf176910fe8ff2e575ddcc27d2a555682c79ccbcee09d709730107a019b",
       "poster_sha256": "084cfff1653c7521fe390a3675b2079410925c861e763769b3d6bcd335a29c06"
     }
   ],

@@ -1,5 +1,5 @@
 {
-  "description": "Direct frame-matched excerpts. Native frame rate, full image area, no retiming. Each panel is scaled to 960 × 540.",
+  "description": "Direct frame-matched excerpts. Native frame rate, full image area, no retiming. Each panel is scaled to 640 × 360.",
   "clips": [
     {
       "id": "sunset-football",
@@ -22,8 +22,8 @@
         1080
       ],
       "archive_catalog": "promo_v2/public/media/sam-football-manifest.json",
-      "video_sha256": "e6016c37eda847c0601dfb1ce13a7b3e52ac5d3792cc874e9c06068ab04a2315",
-      "poster_sha256": "f1d0baf3ff3dee4b997047f27ff1b98f414af28beccd3a7a84a1246c50644855"
+      "video_sha256": "af0e06992795934032f9c67a2fa0df91eed412da0a981115b8e05efe28aa9e0e",
+      "poster_sha256": "5c2ffaa89c98f68e013cdf2ce349ab05c72c7c4e30645b7ad3ac0013b2366e84"
     },
     {
       "id": "plaza-walker",
@@ -46,8 +46,8 @@
         1080
       ],
       "archive_catalog": "film_20261123_v8/public/media/wall-native-provenance.json",
-      "video_sha256": "6a1903254df3baf25859f937c17cccab4e84ea48e50f583982b03a782dde940b",
-      "poster_sha256": "4a516e1d49d4ffef0c60a6d97c9724869ec9de166d3232c66c28b68c53743c48"
+      "video_sha256": "6d0734d722332c946f996e204e18e0af1d2e4b699b8e976b9b486acfd2431bc4",
+      "poster_sha256": "c9e63b22b069cb4a7cdb87c4ec86366b8598d261034d030dda8200085673ff6f"
     },
     {
       "id": "english-workbench",
@@ -70,8 +70,8 @@
         720
       ],
       "archive_catalog": "film_20261123_v8/public/media/application/pair-provenance.json",
-      "video_sha256": "a3e7020c75e021f5a209c8810e1236780bc81634e4b8c566e6ef632a87b6cbe3",
-      "poster_sha256": "8246278e9f8d71bd871c63c2204f7c391c988cccfaa8cbe76332c16b284b1429"
+      "video_sha256": "d89d3f31a0a6661fb5542fe6d8dfb2e4b670c273e72ed3cde5802fdf966613e2",
+      "poster_sha256": "d59956bc0872fa4cbded0a9136cbb12cc0ee5c6cdec4ac241ae194ed4184d7f6"
     }
   ],
   "stage_still": {

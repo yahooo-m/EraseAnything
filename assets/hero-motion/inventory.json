@@ -3,8 +3,8 @@
   "poster": "poster.webp",
   "poster_film_frame": 0,
   "resolution": [
-    960,
-    540
+    768,
+    432
   ],
   "fps": 25,
   "frames": 324,
@@ -32,10 +32,11 @@
         108
       ],
       "pair": "assets/featured-results/sunset-football.mp4",
-      "pair_sha256": "e6016c37eda847c0601dfb1ce13a7b3e52ac5d3792cc874e9c06068ab04a2315",
+      "pair_sha256": "af0e06992795934032f9c67a2fa0df91eed412da0a981115b8e05efe28aa9e0e",
       "first_pair_frame": 8,
       "source_fps": "25/1",
       "fps_conversion": "FFmpeg fps=25 applied once to the two-panel pair after trim.",
+      "render_source_pair_sha256": "e6016c37eda847c0601dfb1ce13a7b3e52ac5d3792cc874e9c06068ab04a2315",
       "archive_frames": [
         8,
         116
@@ -51,10 +52,11 @@
         216
       ],
       "pair": "assets/headliners/group-huddle.mp4",
-      "pair_sha256": "f939bc302bb19c94ed45753405c4390e268eb8d5d26d225a32c9831132492328",
+      "pair_sha256": "da06cd394b7ed2fb06f66c07b7f719234a24dac2c5993d393a08edbd3975e03e",
       "first_pair_frame": 28,
       "source_fps": 25,
       "fps_conversion": "FFmpeg fps=25 applied once to the two-panel pair after trim.",
+      "render_source_pair_sha256": "f939bc302bb19c94ed45753405c4390e268eb8d5d26d225a32c9831132492328",
       "program_frames": [
         198,
         306
@@ -67,13 +69,14 @@
         324
       ],
       "pair": "assets/featured-results/english-workbench.mp4",
-      "pair_sha256": "a3e7020c75e021f5a209c8810e1236780bc81634e4b8c566e6ef632a87b6cbe3",
+      "pair_sha256": "d89d3f31a0a6661fb5542fe6d8dfb2e4b670c273e72ed3cde5802fdf966613e2",
       "first_pair_frame": 0,
       "source_fps": "23017/768",
       "fps_conversion": "FFmpeg fps=25 applied once to the two-panel pair after trim.",
+      "render_source_pair_sha256": "a3e7020c75e021f5a209c8810e1236780bc81634e4b8c566e6ef632a87b6cbe3",
       "first_archive_frame": 37
     }
   ],
-  "video_sha256": "d4c64fd5ffe6451045a6157bdd3ca1dfbee36f39b8c927bedb2a359d9bb374e7",
-  "poster_sha256": "406a7f92c8c3ecd9e5d2a87687ef6301bb6ac707dc056440cbc19c37b4bbcc0b"
+  "video_sha256": "de0385f1790befa53baf80b38a912ecf722fe399a8aacbc5cf83f7cbc6f87757",
+  "poster_sha256": "66402a01444a4c2f90b37ba03311a9d8e5f3760dec49b56fa934967b288b960b"
 }
