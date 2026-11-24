@@ -9,18 +9,25 @@
   <link rel="icon" href="./assets/figures/icon.webp" type="image/webp">
   <link rel="stylesheet" href="./styles.css?v=3">
   <link rel="stylesheet" href="./screening.css?v=4">
-  <link rel="stylesheet" href="./results.css?v=4">
+  <link rel="stylesheet" href="./results.css?v=7">
   <link rel="stylesheet" href="./qualitative-results.css?v=4">
-  <link rel="stylesheet" href="./theater.css?v=5">
+  <link rel="stylesheet" href="./theater.css?v=6">
   <link rel="stylesheet" href="./nocturne.css?v=5">
-  <script defer src="./reel.js?v=5"></script>
+  <link rel="stylesheet" href="./motion.css?v=6">
+  <link rel="stylesheet" href="./method-motion.css?v=6">
+  <link rel="stylesheet" href="./gallery-motion.css?v=6">
+  <link rel="stylesheet" href="./results-tour.css?v=7">
+  <script defer src="./motion.js?v=6"></script>
+  <script defer src="./reel.js?v=6"></script>
   <script defer src="./score-data-object.js?v=4"></script>
   <script defer src="./score-data-overlay.js?v=4"></script>
   <script defer src="./score-data-studies.js?v=4"></script>
-  <script defer src="./results.js?v=4"></script>
+  <script defer src="./score-data-tasks.js?v=7"></script>
+  <script defer src="./results.js?v=7"></script>
   <script defer src="./qualitative-results.js?v=4"></script>
   <script src="./showcase.js?v=3" defer></script>
-  <script src="./script.js?v=5" defer></script>
+  <script src="./script.js?v=6" defer></script>
+  <script src="./method-motion.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -32,19 +39,18 @@
         <a href="#demo">Showreel</a><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#citation">Citation</a>
       </nav>
       <details class="mobile-sections"><summary>Sections</summary><nav aria-label="Mobile project sections"><a href="#demo">Showreel</a><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#citation">Citation</a></nav></details>
-      <a class="header-cite" href="https://github.com/yahooo-m/EraseAnything">GitHub</a>
+      <div class="header-actions"><button type="button" id="page-motion" aria-label="Pause automatic motion" hidden><span class="transport-icon" aria-hidden="true"></span><span class="motion-text">Pause motion</span></button><a class="header-cite" href="https://github.com/yahooo-m/EraseAnything">GitHub</a></div>
     </div>
   </header>
 
   <main id="main">
     <section class="intro" id="top" aria-labelledby="project-title">
       <div class="mast-surface">
-        <div class="poster-landscape" aria-hidden="true">
-          <div class="poster-cell"><img src="./assets/featured-results/cinematic-stage.webp" alt="" width="1920" height="1080"><div class="poster-selection"></div><div class="poster-result"></div><span class="poster-sweep"></span></div>
-        </div>
-        <div class="container masthead">
+        <div class="hero-layout container">
+        <div class="masthead">
           <h1 id="project-title">Erase<span>Anything</span></h1>
           <p class="subtitle">A Unified Video Eraser for Objects and Overlays</p>
+          <div class="edit-line" aria-hidden="true"><span class="edit-glyph">›</span><span id="edit-command">Remove the player and ball.</span><span class="edit-caret"></span></div>
           <div class="credits" aria-label="Authors and affiliations">
             <p class="authors"><a href="https://openreview.net/profile?id=~Deshui_Miao1">Deshui Miao<sup>1</sup></a><a href="https://openreview.net/profile?id=~Yun_Pei1">Yun Pei<sup>2</sup></a><a href="https://openreview.net/profile?id=~Xingsen_Huang1">Xingsen Huang<sup>3</sup></a><a href="https://openreview.net/profile?id=~Haijun_Zhang1">Haijun Zhang<sup>1</sup></a><a href="https://openreview.net/profile?id=~Xin_Li24">Xin Li<sup>4</sup></a><a href="https://openreview.net/profile?id=~Ming-Hsuan_Yang1">Ming-Hsuan Yang<sup>5,6</sup></a></p>
             <p class="affiliations"><span><sup>1</sup> Harbin Institute of Technology, Shenzhen</span><span><sup>2</sup> Sun Yat-sen University, Shenzhen Campus</span><span><sup>3</sup> Hainan University</span><span><sup>4</sup> Peng Cheng Laboratory</span><span><sup>5</sup> University of California, Merced</span><span><sup>6</sup> Google</span></p>
@@ -55,7 +61,15 @@
             <a class="pill" href="#results">Results</a>
           </div>
         </div>
-        <button type="button" id="poster-action" class="poster-action" hidden>Erase player &amp; ball</button>
+        <figure class="hero-monitor" aria-label="Automatic erasure comparison">
+          <div class="hero-footage">
+            <video id="hero-film" controls muted playsinline loop preload="metadata" poster="./assets/hero-motion/poster.webp" src="./assets/hero-motion/sequence.mp4" aria-label="Recorded inputs and matching EraseAnything outputs for a football player, broadcast graphics and English overlays."></video>
+            <span class="footage-status" aria-hidden="true"><i></i><span id="hero-phase">Original</span></span>
+          </div>
+          <div class="hero-timeline" aria-hidden="true"><i></i><i></i><i></i></div>
+          <figcaption class="hero-caption"><span><span id="hero-scene-no">01 / 03</span> <strong id="hero-name">Football at sunset</strong></span><button type="button" id="hero-play" aria-label="Play opening comparison" hidden><span class="transport-icon" aria-hidden="true"></span></button></figcaption>
+        </figure>
+        </div>
       </div>
       <div class="container theater-container">
         <figure class="screening-deck" id="demo" aria-labelledby="premiere-title">
@@ -93,7 +107,7 @@
     <section class="section gallery" id="examples" aria-labelledby="gallery-title">
       <div class="container">
         <div class="section-heading"><div><p class="eyebrow">Visual examples</p><h2 id="gallery-title">Explore the edits.</h2></div>
-          <p>Open a clip and drag across the same frame to inspect what disappears and what stays.</p></div>
+          <p>Watch each preview sweep from the original to the reconstruction. Open a clip to move the divider yourself.</p></div>
         <div class="gallery-toolbar" role="group" aria-label="Filter examples">
           <button class="filter" type="button" data-filter="all" aria-pressed="true">All clips</button>
           <button class="filter" type="button" data-filter="object" aria-pressed="false">Objects</button>
@@ -117,7 +131,7 @@
       <div class="container">
         <div class="section-heading">
           <div><p class="eyebrow">Inference trajectory</p><h2 id="trajectory-title">Four updates to a clean frame.</h2></div>
-          <p>Step through the actual sampler state and its clean estimate for the same frame. Both views converge at the fourth update.</p>
+          <p>Watch the sampler state and its clean estimate evolve through four recorded updates. Select any step to hold the frame.</p>
         </div>
         <div class="trajectory-card">
           <div class="trajectory-toolbar">
@@ -138,7 +152,7 @@
             <button type="button" data-step="3" aria-pressed="false">Step 3</button>
             <button type="button" data-step="4" aria-pressed="false">Step 4</button>
           </div>
-          <p class="trajectory-note" id="trajectory-note" aria-live="polite"></p>
+          <p class="trajectory-note" id="trajectory-note"></p>
         </div>
       </div>
     </section>
@@ -149,12 +163,20 @@
           <div><p class="eyebrow">Method</p><h2 id="method-title">Select the target.<br>Reconstruct the scene.</h2></div>
           <p>A mask can miss a shadow. An overlay instruction gives no coordinates. Paired clean video teaches the model which pixels should change and which should stay.</p>
         </div>
-        <figure class="figure-card">
+        <figure class="figure-card method-tour">
+          <div class="method-tour-toolbar" id="method-controls" hidden>
+            <div class="method-tour-stages" role="group" aria-label="Explore the architecture">
+              <button type="button" data-method-stage="0">Condition encoding</button>
+              <button type="button" data-method-stage="1">Shared DiT</button>
+              <button type="button" data-method-stage="2">Sampling &amp; decoding</button>
+            </div>
+            <button type="button" class="button" id="play-method-tour">Play tour</button>
+          </div>
           <button class="figure-trigger" type="button" data-figure="./assets/figures/method.webp" data-title="EraseAnything architecture" aria-label="Enlarge the EraseAnything architecture">
-            <img src="./assets/figures/method.webp" alt="Architecture showing condition encoding, asymmetric DiT streams, the four-step trajectory, and training supervision." loading="lazy">
+            <span class="method-plate"><img src="./assets/figures/method.webp" alt="Architecture showing condition encoding, asymmetric DiT streams, the four-step trajectory, and training supervision." loading="lazy"><span class="method-spot" aria-hidden="true" hidden></span></span>
             <span class="zoom">Enlarge</span>
           </button>
-          <figcaption>A shared diffusion transformer reads source, selection, and semantic context through four Euler updates.</figcaption>
+          <figcaption id="method-tour-caption">A shared diffusion transformer reads source, selection, and semantic context through four Euler updates.</figcaption>
         </figure>
         <div class="method-notes">
           <article><h3>Learn the complete edit</h3><p>Differences between the input and paired clean video give extra weight to associated changes such as shadows and reflections.</p></article>
@@ -187,36 +209,41 @@
     <section class="section results" id="results" aria-labelledby="results-title">
       <div class="container">
         <div class="section-heading">
-          <div><p class="eyebrow">Results</p><h2 id="results-title">How does EraseAnything compare?</h2></div>
-          <p>Compare full-frame object reconstruction, recovery beneath overlays, and preservation of the surrounding scene.</p>
-        </div>
-        <div class="result-highlights">
-          <div><span>ROSE · object PSNR</span><strong>+2.15 <small>dB</small></strong><span>over EffectErase</span></div>
-          <div><span>VOR-Eval · object PSNR</span><strong>+1.64 <small>dB</small></strong><span>over EffectErase</span></div>
-          <div><span>EraseKeep-Bench · edit PSNR</span><strong>+3.74 <small>dB</small></strong><span>over box-guided ProPainter on 200 mixed clips</span></div>
+          <div><p class="eyebrow">Results</p><h2 id="results-title">Results by task.</h2></div>
+          <p>Explore object removal, four types of screen graphics, mixed overlays, and background preservation.</p>
         </div>
         <div id="score-explorer" class="score-explorer" hidden>
-          <div id="score-groups" class="score-tabs" role="tablist" aria-label="Result groups"></div>
+          <div class="score-tour-head"><div id="score-groups" class="score-tabs" role="tablist" aria-label="Result tasks"></div><button id="score-tour" type="button"><span class="transport-icon" aria-hidden="true"></span><span>Pause tour</span></button></div>
           <article id="score-panel" role="tabpanel" class="score-panel">
             <div class="score-tools">
               <label><span id="dataset-label">Evaluation</span>
                 <select id="score-dataset"></select>
               </label>
               <div role="group" aria-label="Result view" class="score-views">
-                <button type="button" data-view="table" aria-pressed="true">Table</button>
-                <button type="button" data-view="chart" aria-pressed="false">Ranked chart</button>
+                <button type="button" data-view="table" aria-pressed="false">Full table</button>
+                <button type="button" data-view="chart" aria-pressed="true">Chart</button>
               </div>
             </div>
-            <p id="score-context"></p>
+            <div class="score-summary">
+              <div id="score-reading" hidden><span id="reading-method"></span><p><strong id="reading-score"></strong> <small id="reading-unit"></small></p><span id="reading-metric"></span></div>
+              <p id="score-context"></p>
+            </div>
             <div id="score-table" class="score-scroll" role="region" aria-label="Score table" tabindex="0"></div>
             <div id="score-chart" hidden>
               <label class="chart-metric">Plot metric <select id="score-metric"></select></label>
+              <div id="score-legend" class="score-legend" hidden></div>
               <div id="metric-ranking"></div>
             </div>
             <div class="score-foot"><span id="score-footnote"></span><a href="./assets/results.csv" download>Download all scores (CSV)</a></div>
           </article>
         </div>
         <noscript><p><a href="./assets/results.csv" download>Download the full comparison tables (CSV)</a></p></noscript>
+        <div class="result-highlights">
+          <div><span>ROSE · object PSNR</span><strong>+2.15 <small>dB</small></strong><span>over EffectErase</span></div>
+          <div><span>VOR-Eval · object PSNR</span><strong>+1.64 <small>dB</small></strong><span>over EffectErase</span></div>
+          <div><span>EraseKeep-Bench · edit PSNR</span><strong>+3.74 <small>dB</small></strong><span>over box-guided ProPainter on 200 mixed clips</span></div>
+        </div>
+        <div id="task-previews" hidden></div>
         <div id="visual-results"></div>
       </div>
     </section>

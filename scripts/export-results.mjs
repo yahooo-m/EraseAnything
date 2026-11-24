@@ -2,12 +2,14 @@
 import {writeFile} from 'node:fs/promises';
 
 globalThis.window = {};
-for (const file of ['object', 'overlay', 'studies']) await import('../score-data-' + file + '.js');
+for (const file of ['object', 'overlay', 'tasks', 'studies']) await import('../score-data-' + file + '.js');
 
 const {objectEvidence, overlayEvidence, identityEvidence, speedEvidence, studyEvidence} = window;
 const groups = [
   ['Object', objectEvidence],
-  ['Overlay', [...overlayEvidence, ...identityEvidence]],
+  ['Overlay categories', window.taskEvidence],
+  ['Mixed overlays', overlayEvidence],
+  ['Preservation', [...window.framePreservationEvidence, ...identityEvidence]],
   ['Throughput', speedEvidence],
   ['Ablation', studyEvidence]
 ];

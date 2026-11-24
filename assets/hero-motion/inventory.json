@@ -1,0 +1,79 @@
+{
+  "video": "sequence.mp4",
+  "poster": "poster.webp",
+  "poster_film_frame": 0,
+  "resolution": [
+    960,
+    540
+  ],
+  "fps": 25,
+  "frames": 324,
+  "duration_seconds": 12.96,
+  "frame_ranges": "Zero-based, end-exclusive.",
+  "local_phase_frames": {
+    "original": [
+      0,
+      32
+    ],
+    "right_to_left_wipe": [
+      32,
+      71
+    ],
+    "result": [
+      71,
+      108
+    ]
+  },
+  "clips": [
+    {
+      "id": "sunset-football",
+      "film_frames": [
+        0,
+        108
+      ],
+      "pair": "assets/featured-results/sunset-football.mp4",
+      "pair_sha256": "e6016c37eda847c0601dfb1ce13a7b3e52ac5d3792cc874e9c06068ab04a2315",
+      "first_pair_frame": 8,
+      "source_fps": "25/1",
+      "fps_conversion": "FFmpeg fps=25 applied once to the two-panel pair after trim.",
+      "archive_frames": [
+        8,
+        116
+      ],
+      "mask_file": "sam-football-mask.mp4",
+      "mask_sha256": "edf78b3611bfe31a02d7b119d7ab4add8e8a7153808001e401a4e676f12dafcb",
+      "mask_display": "Mint tint and contour on the source side of the frame, derived from the recorded binary selection."
+    },
+    {
+      "id": "group-huddle",
+      "film_frames": [
+        108,
+        216
+      ],
+      "pair": "assets/headliners/group-huddle.mp4",
+      "pair_sha256": "f939bc302bb19c94ed45753405c4390e268eb8d5d26d225a32c9831132492328",
+      "first_pair_frame": 28,
+      "source_fps": 25,
+      "fps_conversion": "FFmpeg fps=25 applied once to the two-panel pair after trim.",
+      "program_frames": [
+        198,
+        306
+      ]
+    },
+    {
+      "id": "english-workbench",
+      "film_frames": [
+        216,
+        324
+      ],
+      "pair": "assets/featured-results/english-workbench.mp4",
+      "pair_sha256": "a3e7020c75e021f5a209c8810e1236780bc81634e4b8c566e6ef632a87b6cbe3",
+      "first_pair_frame": 0,
+      "source_fps": "23017/768",
+      "fps_conversion": "FFmpeg fps=25 applied once to the two-panel pair after trim.",
+      "first_archive_frame": 37
+    }
+  ],
+  "video_sha256": "d4c64fd5ffe6451045a6157bdd3ca1dfbee36f39b8c927bedb2a359d9bb374e7",
+  "poster_sha256": "406a7f92c8c3ecd9e5d2a87687ef6301bb6ac707dc056440cbc19c37b4bbcc0b"
+}

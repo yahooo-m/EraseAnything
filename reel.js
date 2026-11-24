@@ -35,6 +35,8 @@
   let paintId;
   let wantsPlayback = !motion.matches;
   let onScreen = false;
+  let manuallyStarted = false;
+  const mayAdvance = () => !document.documentElement.classList.contains('motion-paused');
 
   function draw() {
     if (frame.dataset.layout === 'pair') return;
@@ -82,7 +84,7 @@
     animate();
   }
   function syncPlayback() {
-    if (wantsPlayback && onScreen && !document.hidden && !modals.some(dialog => dialog.open)) {
+    if (wantsPlayback && (mayAdvance() || manuallyStarted) && onScreen && !document.hidden && !modals.some(dialog => dialog.open)) {
       video.play().catch(indicatePlayback);
     } else {
       video.pause();
@@ -94,6 +96,8 @@
     const percent = duration ? elapsed * 100 / duration : 0;
     seek.value = percent;
     seek.style.setProperty('--played', percent + '%');
+    cards[active].style.setProperty('--scene-progress', percent / 100);
+    cards[active].style.setProperty('--scene-progress', percent + '%');
     get('reel-clock').textContent = stamp(elapsed) + ' / ' + stamp(duration);
     seek.setAttribute('aria-valuetext', stamp(elapsed) + ' of ' + stamp(duration));
   }
@@ -161,7 +165,7 @@
   divider.addEventListener('input', setDivider);
   get('previous-scene').addEventListener('click', () => choose(active - 1));
   get('next-scene').addEventListener('click', () => choose(active + 1));
-  play.addEventListener('click', () => { wantsPlayback = video.paused; syncPlayback(); });
+  play.addEventListener('click', () => { wantsPlayback = video.paused; manuallyStarted = wantsPlayback; syncPlayback(); });
   loop.addEventListener('click', () => {
     video.loop = !video.loop;
     loop.setAttribute('aria-pressed', String(video.loop));
@@ -170,7 +174,7 @@
     if (Number.isFinite(video.duration)) video.currentTime = Number(seek.value) * video.duration / 100;
     progress();
   });
-  video.addEventListener('ended', () => { if (wantsPlayback && !video.loop) choose(active + 1); });
+  video.addEventListener('ended', () => { if (wantsPlayback && !video.loop && mayAdvance()) choose(active + 1); });
   for (const event of ['loadedmetadata', 'timeupdate', 'durationchange']) video.addEventListener(event, progress);
   for (const event of ['playing', 'pause']) video.addEventListener(event, indicatePlayback);
   for (const event of ['loadeddata', 'seeked']) video.addEventListener(event, draw);
@@ -179,23 +183,7 @@
     setLayout();
   });
   motion.addEventListener('change', () => { wantsPlayback = !motion.matches; syncPlayback(); });
-  const mast = document.querySelector('.mast-surface');
-  const posterAction = get('poster-action');
-  let posterTimer;
-  function showPosterResult(show) {
-    mast.classList.toggle('poster-erased', show);
-    posterAction.textContent = show ? 'Show original' : 'Erase player & ball';
-  }
-  posterAction.hidden = false;
-  posterAction.addEventListener('click', () => {
-    clearTimeout(posterTimer);
-    showPosterResult(!mast.classList.contains('poster-erased'));
-  });
-  if (!motion.matches) posterTimer = setTimeout(() => {
-    if (document.hidden || motion.matches || mast.getBoundingClientRect().bottom <= 0) return;
-    showPosterResult(true);
-    posterTimer = setTimeout(() => showPosterResult(false), 4000);
-  }, 3200);
+  document.addEventListener('motionchange', () => { manuallyStarted = false; syncPlayback(); });
   const observer = new MutationObserver(syncPlayback);
   modals.forEach(dialog => observer.observe(dialog, {attributes: true, attributeFilter: ['open']}));
   document.addEventListener('visibilitychange', syncPlayback);

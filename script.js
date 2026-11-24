@@ -87,35 +87,112 @@ document.querySelector('#reveal-comparison').addEventListener('click', runReveal
 playButton.addEventListener('click', () => { if (video.paused) playComparison(); else video.pause(); });
 clipDialog.addEventListener('close', () => { cancelAnimationFrame(revealFrame); video.pause(); });
 
+const galleryLayer = document.createElement('span');
+galleryLayer.className = 'gallery-live';
+galleryLayer.setAttribute('aria-hidden','true');
+const galleryVideo = document.createElement('video');
+galleryVideo.className = 'gallery-decoder';
+galleryVideo.muted = true;
+galleryVideo.defaultMuted = true;
+galleryVideo.playsInline = true;
+const galleryCanvas = document.createElement('canvas');
+const galleryContext = galleryCanvas.getContext('2d', {alpha:false});
+const gallerySeam = document.createElement('span');
+gallerySeam.className = 'gallery-seam';
+galleryLayer.append(galleryVideo, galleryCanvas, gallerySeam);
+
 let previewCard;
+let pointedCard;
+let focusedCard;
+let galleryFrame;
+const visibleCases = new Set();
+const hoverInput = matchMedia('(hover: hover)');
+
+function drawGalleryFrame() {
+  if (!previewCard || !galleryVideo.videoWidth || galleryVideo.readyState < 2) return;
+  const w = galleryVideo.videoWidth / 2;
+  const h = galleryVideo.videoHeight;
+  if (galleryCanvas.width !== w || galleryCanvas.height !== h) {
+    galleryCanvas.width = w;
+    galleryCanvas.height = h;
+  }
+  // Both crops come from the same decoded video frame, including during the wipe.
+  const phase = galleryVideo.currentTime / (galleryVideo.duration || 1);
+  const travel = Math.max(0, Math.min(1, (phase - .12) / .54));
+  const fraction = (1 + Math.cos(Math.PI * travel)) / 2;
+  const edge = Math.round(w * fraction);
+  galleryContext.drawImage(galleryVideo, w, 0, w, h, 0, 0, w, h);
+  if (edge) galleryContext.drawImage(galleryVideo, 0, 0, edge, h, 0, 0, edge, h);
+  gallerySeam.style.left = 100 * fraction + '%';
+  galleryLayer.dataset.phase = fraction > .84 ? 'original' : fraction < .16 ? 'result' : 'split';
+  galleryLayer.classList.add('has-frame');
+}
+
+function advanceGalleryFrame() {
+  drawGalleryFrame();
+  if (!previewCard || galleryVideo.paused) return;
+  galleryFrame = galleryVideo.requestVideoFrameCallback ?
+    galleryVideo.requestVideoFrameCallback(advanceGalleryFrame) : requestAnimationFrame(advanceGalleryFrame);
+}
+
+function cancelGalleryFrame() {
+  if (galleryFrame === undefined) return;
+  if (galleryVideo.cancelVideoFrameCallback) galleryVideo.cancelVideoFrameCallback(galleryFrame);
+  else cancelAnimationFrame(galleryFrame);
+  galleryFrame = undefined;
+}
+
 function stopPreview() {
   if (!previewCard) return;
-  previewCard.classList.remove('is-playing');
-  const preview = previewCard.querySelector('video');
-  preview.pause();
-  preview.removeAttribute('src');
-  preview.load();
-  preview.remove();
-  previewCard = null;
+  cancelGalleryFrame();
+  previewCard.classList.remove('is-previewing');
+  previewCard = undefined;
+  galleryLayer.classList.remove('has-frame');
+  galleryVideo.pause();
+  galleryVideo.removeAttribute('src');
+  galleryVideo.load();
+  galleryLayer.remove();
 }
-function previewResult(picture, example) {
-  if (!matchMedia('(hover: hover)').matches || reducedMotion.matches || document.querySelector('dialog[open]')) return;
+
+function syncPreview(advance = false) {
+  if (document.hidden || reducedMotion.matches || document.documentElement.classList.contains('motion-paused') ||
+      document.querySelector('dialog[open]')) {
+    stopPreview();
+    return;
+  }
+  const eligible = cards.filter(card => visibleCases.has(card) && !card.hidden);
+  if (!eligible.length) { stopPreview(); return; }
+  const current = eligible.indexOf(previewCard);
+  const nextIndex = current < 0 ? 0 : (current + Number(advance)) % eligible.length;
+  const target = [pointedCard, focusedCard].find(card => eligible.includes(card)) || eligible[nextIndex];
+  if (target === previewCard) {
+    if (advance && galleryVideo.ended) {
+      galleryVideo.currentTime = 0;
+      galleryVideo.play().catch(() => {});
+    }
+    return;
+  }
   stopPreview();
-  const preview = document.createElement('video');
-  preview.muted = true;
-  preview.playsInline = true;
-  preview.loop = true;
-  preview.setAttribute('aria-hidden','true');
-  preview.src = example.path + '.mp4';
-  previewCard = picture;
-  picture.insertBefore(preview, picture.lastElementChild);
-  preview.play().then(() => { if (previewCard === picture) picture.classList.add('is-playing'); }).catch(() => {});
+  previewCard = target;
+  previewCard.classList.add('is-previewing');
+  const picture = target.querySelector('.gallery-picture');
+  picture.insertBefore(galleryLayer, picture.lastElementChild);
+  galleryVideo.src = target.dataset.path + '.mp4';
+  galleryVideo.play().catch(() => {});
 }
+
+galleryVideo.addEventListener('playing', () => {
+  cancelGalleryFrame();
+  advanceGalleryFrame();
+});
+galleryVideo.addEventListener('loadeddata', drawGalleryFrame);
+galleryVideo.addEventListener('ended', () => syncPreview(true));
 function makeCard(example) {
   const card = document.createElement('button');
   card.type = 'button';
   card.className = 'gallery-card';
   card.dataset.case = example.id;
+  card.dataset.path = example.path;
   card.setAttribute('aria-haspopup','dialog');
   const picture = document.createElement('span');
   picture.className = 'gallery-picture';
@@ -136,13 +213,35 @@ function makeCard(example) {
   const title = document.createElement('strong');
   title.textContent = example.title;
   card.append(picture,label,title);
-  card.addEventListener('pointerenter', () => previewResult(picture,example));
-  card.addEventListener('pointerleave', () => { if (previewCard === picture) stopPreview(); });
+  card.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'touch' || !hoverInput.matches) return;
+    pointedCard = card;
+    syncPreview();
+  });
+  card.addEventListener('pointerleave', () => { if (pointedCard === card) pointedCard = undefined; });
+  card.addEventListener('focus', () => {
+    if (card.matches(':focus-visible')) { focusedCard = card; syncPreview(); }
+  });
+  card.addEventListener('blur', () => { if (focusedCard === card) focusedCard = undefined; });
   card.addEventListener('click', () => { stopPreview(); openClip(example); });
   return card;
 }
 const cards = showcaseExamples.map(makeCard);
 grid.append(...cards);
+const galleryObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    const card = entry.target.closest('.gallery-card');
+    if (entry.intersectionRatio >= .25) visibleCases.add(card);
+    else visibleCases.delete(card);
+  }
+  syncPreview();
+}, {threshold: [0, .25], rootMargin: '-54px 0px 0px'});
+cards.forEach(card => galleryObserver.observe(card.querySelector('.gallery-picture')));
+const galleryDialogs = new MutationObserver(() => syncPreview());
+document.querySelectorAll('dialog').forEach(dialog => galleryDialogs.observe(dialog, {attributes:true, attributeFilter:['open']}));
+document.addEventListener('visibilitychange', () => syncPreview());
+document.addEventListener('motionchange', () => syncPreview());
+reducedMotion.addEventListener('change', () => syncPreview());
 function filterGallery() {
   stopPreview();
   const matched = showcaseExamples.filter(item => galleryFilter === 'all' || item.group === galleryFilter);
@@ -152,6 +251,7 @@ function filterGallery() {
   expand.hidden = galleryFilter !== 'all' || matched.length <= 6;
   expand.setAttribute('aria-expanded', expanded);
   expand.textContent = expanded ? 'Show fewer clips' : 'Show all ' + matched.length + ' clips';
+  syncPreview();
 }
 for (const button of document.querySelectorAll('[data-filter]')) {
   button.addEventListener('click', () => {
@@ -193,68 +293,6 @@ function updateProgress() {
 window.addEventListener('scroll', updateProgress, {passive:true});
 window.addEventListener('resize', updateProgress);
 updateProgress();
-
-const trajectory = document.querySelector('#trajectory-frames');
-const steps = [...document.querySelectorAll('[data-step]')];
-const taskButtons = [...document.querySelectorAll('[data-trajectory-task]')];
-const trajectoryNote = document.querySelector('#trajectory-note');
-const trajectoryReplay = document.querySelector('#replay-trajectory');
-const sigmas = ['1.000', '0.938', '0.834', '0.628', '0.000'];
-const trajectoryNames = { object: 'Park pedestrian · Mask guided', overlay: 'Dog in the park · Text instruction' };
-const stateImage = document.querySelector('#state-image');
-const estimateImage = document.querySelector('#estimate-image');
-let activeStep = 0;
-let replayTimer;
-
-function displayTile(element, index) {
-  element.style.backgroundPosition = (index % 3) * 50 + '% ' + Math.floor(index / 3) * 50 + '%';
-}
-
-function displayStep(step) {
-  activeStep = step;
-  displayTile(stateImage, step);
-  displayTile(estimateImage, step === 0 ? 0 : step + 4);
-  stateImage.setAttribute('aria-label', step === 0 ? 'Source frame' : 'Decoded sampler state after update ' + step);
-  estimateImage.setAttribute('aria-label', step === 0 ? 'Source frame' : 'Predicted clean image at update ' + step);
-  for (const item of steps) item.setAttribute('aria-pressed', Number(item.dataset.step) === step);
-  trajectoryNote.textContent = trajectoryNames[trajectory.dataset.task] +
-    (step === 0 ? ' · Source frame 109' : ' · Update ' + step + ' · Noise level ' + sigmas[step]) +
-    (step === 4 ? ' · Both views match the final result.' : '');
-}
-
-function stopTrajectory() {
-  clearInterval(replayTimer);
-  replayTimer = undefined;
-  trajectoryReplay.lastChild.textContent = ' Replay updates';
-}
-
-for (const step of steps) {
-  step.addEventListener('click', () => {
-    stopTrajectory();
-    displayStep(Number(step.dataset.step));
-  });
-}
-for (const taskButton of taskButtons) {
-  taskButton.addEventListener('click', () => {
-    stopTrajectory();
-    trajectory.dataset.task = taskButton.dataset.trajectoryTask;
-    for (const item of taskButtons) item.setAttribute('aria-pressed', item === taskButton);
-    displayStep(activeStep);
-  });
-}
-trajectoryReplay.addEventListener('click', () => {
-  if (replayTimer !== undefined) {
-    stopTrajectory();
-    return;
-  }
-  displayStep(0);
-  trajectoryReplay.lastChild.textContent = ' Pause replay';
-  replayTimer = setInterval(() => {
-    displayStep(activeStep + 1);
-    if (activeStep === 4) stopTrajectory();
-  }, 580);
-});
-displayStep(1);
 
 const figureDialog = document.querySelector('#figure-dialog');
 const enlargedFigure = document.querySelector('#enlarged-figure');
