@@ -3,78 +3,87 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7f3">
+  <meta name="theme-color" content="#f5f8ff">
   <meta name="description" content="EraseAnything is a unified video eraser for mask-guided object removal and instruction-only overlay removal. Explore real comparisons, the method, and EraseKeep-Bench.">
   <title>EraseAnything · A Unified Video Eraser</title>
   <link rel="icon" href="./assets/figures/icon.webp" type="image/webp">
-  <link rel="stylesheet" href="./styles.css?v=2">
-  <script src="./showcase.js?v=2" defer></script>
-  <script src="./script.js?v=2" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=3">
+  <link rel="stylesheet" href="./screening.css?v=3">
+  <link rel="stylesheet" href="./results.css?v=3">
+  <script defer src="./results.js?v=3"></script>
+  <script src="./showcase.js?v=3" defer></script>
+  <script src="./script.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
+    <div class="read-progress" aria-hidden="true"></div>
     <div class="container header-inner">
-      <a class="brand" href="#top">
-        <img src="./assets/figures/mascot.webp" alt="" width="34" height="34">
-        EraseAnything
-      </a>
+      <a class="brand" href="#top"><img src="./assets/figures/mascot.webp" alt="" width="32" height="32">EraseAnything</a>
       <nav aria-label="Project">
-        <a href="#demo">Showcase</a><a href="#trajectory">Trajectory</a><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a>
+        <a href="#examples">Examples</a><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#citation">Citation</a>
       </nav>
+      <details class="mobile-sections"><summary>Sections</summary><nav aria-label="Mobile project sections"><a href="#examples">Examples</a><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#citation">Citation</a></nav></details>
       <a class="header-cite" href="https://github.com/yahooo-m/EraseAnything">GitHub</a>
     </div>
   </header>
 
   <main id="main">
     <section class="intro" id="top" aria-labelledby="project-title">
+      <div class="field-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="container">
-        <div class="hero">
-          <div class="hero-title">
-            <div class="project-lockup">
-              <h1 id="project-title">Erase<span>Anything</span></h1>
-              <img class="hero-mascot" src="./assets/figures/mascot.webp" alt="">
-            </div>
-            <p class="subtitle">A Unified Video Eraser for Objects and Overlays</p>
+        <div class="masthead">
+          <h1 id="project-title">EraseAnything</h1>
+          <p class="subtitle">A Unified Video Eraser for Objects and Overlays</p>
+          <div class="credits" aria-label="Authors and affiliations">
+            <p class="authors"><a href="https://openreview.net/profile?id=~Deshui_Miao1">Deshui Miao<sup>1</sup></a><a href="https://openreview.net/profile?id=~Yun_Pei1">Yun Pei<sup>2</sup></a><a href="https://openreview.net/profile?id=~Xingsen_Huang1">Xingsen Huang<sup>3</sup></a><a href="https://openreview.net/profile?id=~Haijun_Zhang1">Haijun Zhang<sup>1</sup></a><a href="https://openreview.net/profile?id=~Xin_Li24">Xin Li<sup>4</sup></a><a href="https://openreview.net/profile?id=~Ming-Hsuan_Yang1">Ming-Hsuan Yang<sup>5,6</sup></a></p>
+            <p class="affiliations"><span><sup>1</sup> Harbin Institute of Technology, Shenzhen</span><span><sup>2</sup> Sun Yat-sen University, Shenzhen Campus</span><span><sup>3</sup> Hainan University</span><span><sup>4</sup> Peng Cheng Laboratory</span><span><sup>5</sup> University of California, Merced</span><span><sup>6</sup> Google</span></p>
           </div>
-          <nav class="hero-links" aria-label="Start exploring">
-            <a class="button primary" id="hero-reveal" href="#demo"><span class="play-icon" aria-hidden="true"></span> Try the reveal</a>
-            <a class="button ghost" href="#trajectory">See four-step inference</a>
-          </nav>
-        </div>
-
-        <div class="demo" id="demo" aria-labelledby="demo-title">
-          <div class="demo-main" id="demo-panel" role="tabpanel">
-            <div class="comparison-frame" id="comparison-frame">
-              <canvas id="compare-canvas" width="640" height="360" role="img" aria-label="Wipe comparison between input and model output"></canvas>
-              <video id="comparison-video" preload="none" muted playsinline loop hidden></video>
-              <div class="comparison-legend" aria-hidden="true"><span>Input</span><span>EraseAnything</span></div>
-              <div class="split-marker" aria-hidden="true"><span>‹&thinsp;›</span></div>
-              <input id="comparison-slider" type="range" min="0" max="100" value="58" aria-label="Input and output split" aria-describedby="case-description">
-            </div>
-            <div class="demo-controls">
-              <button class="button play-button" type="button" id="play-comparison"><span class="play-icon" aria-hidden="true"></span><span>Play clip</span></button>
-              <button class="button replay-button" type="button" id="reveal-comparison"><span aria-hidden="true">↻</span> Replay reveal</button>
-              <p>Drag the divider to compare</p>
-            </div>
-            <p id="demo-status" class="sr-only" role="status"></p>
+          <div class="resource-links">
+            <a class="pill active" href="#examples"><span class="icon-grid" aria-hidden="true"></span>Examples</a>
+            <a class="pill" id="open-film" href="./assets/film/research-film.mp4"><span class="play-icon" aria-hidden="true"></span>Project film</a>
+            <a class="pill" href="#method"><span class="icon-layers" aria-hidden="true"></span>Method</a>
           </div>
-          <aside class="demo-rail">
-            <h2 id="demo-title">Explore the edits</h2>
-            <div class="demo-tabs" id="case-tabs" role="tablist" aria-label="Recorded examples" aria-orientation="vertical"></div>
-            <div class="demo-note" aria-live="polite">
-              <span id="case-input" class="case-input"></span>
-              <h3 id="case-title"></h3>
-              <p id="case-description"></p>
+        </div>
+        <figure class="premiere" id="demo" aria-labelledby="premiere-title">
+          <div class="premiere-rim"><div class="reel-frame" id="reel-frame">
+            <video id="reel-video" muted playsinline preload="metadata" poster="./assets/premiere/outdoor.webp" src="./assets/premiere/outdoor.mp4" aria-label="Outdoor conversation. Original on the left and EraseAnything reconstruction on the right."></video>
+            <div class="reel-tags" aria-hidden="true"><span>Original</span><span>EraseAnything</span></div>
+          </div></div>
+          <figcaption class="reel-footer">
+            <div class="reel-info"><span class="reel-kicker">Broadcast overlay removal</span><h2 id="premiere-title">Natural High <em>S4</em><span lang="zh-Hans">现在就出发4</span></h2></div>
+            <div class="reel-chapters" role="group" aria-label="Choose a broadcast scene">
+              <button type="button" data-scene="outdoor" aria-pressed="true"><span class="scene-thumb" style="background-image:url('./assets/premiere/outdoor.webp')"></span>Outdoor</button>
+              <button type="button" data-scene="courtyard" aria-pressed="false"><span class="scene-thumb" style="background-image:url('./assets/premiere/courtyard.webp')"></span>Courtyard</button>
+              <button type="button" data-scene="pool" aria-pressed="false"><span class="scene-thumb" style="background-image:url('./assets/premiere/pool.webp')"></span>Night pool</button>
             </div>
-          </aside>
-          <noscript><p>Enable JavaScript to compare the clips and replay the sampling trajectory.</p></noscript>
-        </div>
+            <div class="reel-transport"><button type="button" id="reel-play" aria-label="Play featured clip"><span class="play-icon" aria-hidden="true"></span></button><input id="reel-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Featured clip position"><span id="reel-clock">0:00</span></div>
+          </figcaption>
+        </figure>
+        <div class="reel-caption"><p id="scene-note">The captions and show logo disappear. The lettering on the wooden sign stays in the scene.</p><a href="https://www.youtube.com/watch?v=P0njSUp1WGs">Source · Tencent Video</a></div>
+      </div>
+    </section>
 
-        <div class="credits" aria-label="Authors and affiliations">
-          <p class="authors">Deshui Miao<sup>1</sup> <span>·</span> Yun Pei<sup>2</sup> <span>·</span> Xingsen Huang<sup>3</sup> <span>·</span> Haijun Zhang<sup>1</sup> <span>·</span> Xin Li<sup>4</sup> <span>·</span> Ming-Hsuan Yang<sup>5,6</sup></p>
-          <p class="affiliations"><span><sup>1</sup> Harbin Institute of Technology, Shenzhen</span><span><sup>2</sup> Sun Yat-sen University, Shenzhen Campus</span><span><sup>3</sup> Hainan University</span><span><sup>4</sup> Peng Cheng Laboratory</span><span><sup>5</sup> University of California, Merced</span><span><sup>6</sup> Google</span></p>
+    <section class="section gallery" id="examples" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">Visual examples</p><h2 id="gallery-title">Explore the edits.</h2></div>
+          <p>Open a clip and drag across the same frame to inspect what disappears and what stays.</p></div>
+        <div class="gallery-toolbar" role="group" aria-label="Filter examples">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">All clips</button>
+          <button class="filter" type="button" data-filter="object" aria-pressed="false">Objects</button>
+          <button class="filter" type="button" data-filter="overlay" aria-pressed="false">Overlays</button>
+          <span id="gallery-count" role="status"></span>
         </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+        <button type="button" id="expand-gallery" class="pill" aria-expanded="false">Show more clips</button>
+        <noscript><p>Enable JavaScript to explore the interactive comparisons.</p></noscript>
+      </div>
+    </section>
+
+    <section class="abstract" aria-labelledby="abstract-title">
+      <div class="container abstract-inner">
+        <div><p class="eyebrow">Abstract</p><h2 id="abstract-title">What should change?</h2></div>
+        <div><p>A mask can pick out a person and miss their reflection. An instruction can name a subtitle without saying where it appears. EraseAnything uses either cue to select a target and learns from paired clean video how far the edit should extend.</p><p>One diffusion transformer reconstructs the full frame in four updates. Training gives extra weight to changes beyond the object mask and teaches the model to locate overlays from an instruction. Throughout reconstruction, the source video provides a stable reference for the surrounding scene.</p></div>
       </div>
     </section>
 
@@ -152,38 +161,41 @@
     <section class="section results" id="results" aria-labelledby="results-title">
       <div class="container">
         <div class="section-heading">
-          <div><p class="eyebrow">Results</p><h2 id="results-title">Reconstruction gains</h2></div>
-          <p>We compare object removal on ROSE and VOR-Eval, and measure recovery inside the annotated overlay support on EraseKeep-Bench.</p>
+          <div><p class="eyebrow">Results</p><h2 id="results-title">Reconstruction quality</h2></div>
+          <p>Object removal is scored across the full frame. For mixed overlays, edit PSNR measures recovery inside the composited overlay.</p>
         </div>
-        <div class="result-grid">
-          <article class="result-card">
-            <h3>Object removal</h3>
-            <p>PSNR versus EffectErase</p>
-            <div class="table-scroll">
-              <table aria-label="Object removal PSNR">
-                <thead><tr><th scope="col">Benchmark</th><th scope="col">Baseline</th><th scope="col">EraseAnything</th><th scope="col">Gain</th></tr></thead>
+        <div class="score-explorer" id="score-explorer">
+          <div class="score-tabs" aria-label="Erasure task" role="tablist" hidden>
+            <button type="button" role="tab" id="score-tab-object" aria-controls="score-object" aria-selected="true">Object removal</button>
+            <button type="button" role="tab" id="score-tab-overlay" aria-controls="score-overlay" aria-selected="false" tabindex="-1">Mixed overlays</button>
+          </div>
+          <article class="score-panel" id="score-object">
+            <div class="score-heading"><h3>Object removal</h3><span>Full-frame PSNR · dB ↑</span></div>
+            <details class="score-data" open>
+              <summary>Data table</summary>
+              <div class="table-scroll"><table aria-label="Object removal full-frame PSNR in decibels">
+                <thead><tr><th scope="col">Benchmark</th><th scope="col">EffectErase</th><th scope="col">EraseAnything</th><th scope="col">Gain</th></tr></thead>
                 <tbody>
                   <tr><th scope="row">ROSE</th><td>32.16</td><td><strong>34.31</strong></td><td class="gain">+2.15</td></tr>
                   <tr><th scope="row">VOR-Eval</th><td>23.75</td><td><strong>25.39</strong></td><td class="gain">+1.64</td></tr>
                 </tbody>
-              </table>
-            </div>
+              </table></div>
+            </details>
           </article>
-          <article class="result-card">
-            <h3>Mixed overlays</h3>
-            <p>Edit PSNR versus box-guided ProPainter</p>
-            <div class="table-scroll">
-              <table aria-label="Mixed overlay Edit PSNR">
-                <thead><tr><th scope="col">Clips</th><th scope="col">Baseline</th><th scope="col">EraseAnything</th><th scope="col">Gain</th></tr></thead>
+          <article class="score-panel" id="score-overlay">
+            <div class="score-heading"><h3>EraseKeep-Bench</h3><span>Edit PSNR · dB ↑</span></div>
+            <details class="score-data" open>
+              <summary>Data table</summary>
+              <div class="table-scroll"><table aria-label="Mixed overlay edit PSNR in decibels">
+                <thead><tr><th scope="col">Clips</th><th scope="col">Box-guided ProPainter</th><th scope="col">EraseAnything</th><th scope="col">Gain</th></tr></thead>
                 <tbody>
                   <tr><th scope="row">Short</th><td>26.52</td><td><strong>30.32</strong></td><td class="gain">+3.80</td></tr>
                   <tr><th scope="row">Long</th><td>23.20</td><td><strong>26.51</strong></td><td class="gain">+3.31</td></tr>
                 </tbody>
-              </table>
-            </div>
+              </table></div>
+            </details>
           </article>
         </div>
-        <p class="table-note">PSNR and gains are in dB. The short and long results use the same instruction-only erasure setting.</p>
       </div>
     </section>
 
@@ -206,6 +218,22 @@
 
   <footer><div class="container footer-inner"><a class="brand" href="#top"><img src="./assets/figures/mascot.webp" alt="" width="30" height="30">EraseAnything</a><a href="#top">Back to top</a></div></footer>
 
+  <dialog id="clip-dialog" class="clip-dialog" aria-labelledby="case-title">
+    <div class="dialog-header"><div><span id="case-input" class="eyebrow"></span><h2 id="case-title"></h2></div><form method="dialog"><button class="dismiss" aria-label="Close example">×</button></form></div>
+    <div class="comparison-frame" id="comparison-frame">
+      <canvas id="compare-canvas" width="640" height="360" role="img" aria-label="Frame comparison"></canvas>
+      <video id="comparison-video" muted playsinline loop preload="none" hidden></video>
+      <div class="comparison-legend" aria-hidden="true"><span>Original</span><span>EraseAnything</span></div>
+      <div class="split-marker" aria-hidden="true"><span>‹&thinsp;›</span></div>
+      <input id="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Original and result split">
+    </div>
+    <div class="demo-controls"><button class="button play-button" type="button" id="play-comparison"><span class="play-icon" aria-hidden="true"></span><span>Play clip</span></button><button class="button replay-button" type="button" id="reveal-comparison">Replay reveal</button><p>Drag to compare</p></div>
+    <p id="case-description"></p><p id="demo-status" class="sr-only" role="status"></p>
+  </dialog>
+  <dialog class="film-dialog" id="film-dialog" aria-labelledby="film-title">
+    <div class="dialog-header"><h2 id="film-title">EraseAnything · Project film</h2><form method="dialog"><button class="dismiss" aria-label="Close project film">×</button></form></div>
+    <video id="film-video" controls playsinline preload="none" aria-label="Five-minute research film with English narration and subtitles"></video>
+  </dialog>
   <dialog id="figure-dialog" aria-labelledby="figure-title">
     <div class="dialog-header"><h2 id="figure-title"></h2><form method="dialog"><button class="button" autofocus>Close</button></form></div>
     <img id="enlarged-figure" alt="">

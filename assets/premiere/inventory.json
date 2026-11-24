@@ -1,0 +1,48 @@
+{
+  "title": "Natural High S4 EP1 preview",
+  "publisher": "Tencent Video",
+  "source_url": "https://www.youtube.com/watch?v=P0njSUp1WGs",
+  "source_dataset": "results/Natural-High-S4-Web-Demo",
+  "layout": "Input on left, synchronized EraseAnything result on right. Each panel is 960 by 540, scaled from the full native frame.",
+  "clips": [
+    {
+      "id": "outdoor",
+      "video": "outdoor.mp4",
+      "poster": "outdoor.webp",
+      "archive_input": "outdoor/input.mp4",
+      "archive_output": "outdoor/output.mp4",
+      "first_archive_frame": 50,
+      "first_program_time_seconds": 280.0,
+      "poster_frame": 61,
+      "fps": 25,
+      "frames": 115,
+      "duration_seconds": 4.6
+    },
+    {
+      "id": "courtyard",
+      "video": "courtyard.mp4",
+      "poster": "courtyard.webp",
+      "archive_input": "courtyard/input.mp4",
+      "archive_output": "courtyard/output.mp4",
+      "first_archive_frame": 49,
+      "first_program_time_seconds": 105.96,
+      "poster_frame": 61,
+      "fps": 25,
+      "frames": 214,
+      "duration_seconds": 8.56
+    },
+    {
+      "id": "pool",
+      "video": "pool.mp4",
+      "poster": "pool.webp",
+      "archive_input": "pool/input.mp4",
+      "archive_output": "pool/output.mp4",
+      "first_archive_frame": 100,
+      "first_program_time_seconds": 163.0,
+      "poster_frame": 31,
+      "fps": 25,
+      "frames": 200,
+      "duration_seconds": 8.0
+    }
+  ]
+}
