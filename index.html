@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7faf5">
+  <meta name="theme-color" content="#f6f7f3">
   <meta name="description" content="EraseAnything is a unified video eraser for mask-guided object removal and instruction-only overlay removal. Explore real comparisons, the method, and EraseKeep-Bench.">
   <title>EraseAnything · A Unified Video Eraser</title>
   <link rel="icon" href="./assets/figures/icon.webp" type="image/webp">
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./script.js" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=2">
+  <script src="./showcase.js?v=2" defer></script>
+  <script src="./script.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -19,9 +20,9 @@
         EraseAnything
       </a>
       <nav aria-label="Project">
-        <a href="#demo">Demo</a><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a>
+        <a href="#demo">Showcase</a><a href="#trajectory">Trajectory</a><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a>
       </nav>
-      <a class="header-cite" href="#citation">Cite</a>
+      <a class="header-cite" href="https://github.com/yahooo-m/EraseAnything">GitHub</a>
     </div>
   </header>
 
@@ -30,43 +31,79 @@
       <div class="container">
         <div class="hero">
           <div class="hero-title">
-            <h1 id="project-title">Erase<span>Anything</span></h1>
-            <p class="subtitle">A Unified Video Eraser for<br class="wide-only"> Objects and Overlays</p>
+            <div class="project-lockup">
+              <h1 id="project-title">Erase<span>Anything</span></h1>
+              <img class="hero-mascot" src="./assets/figures/mascot.webp" alt="">
+            </div>
+            <p class="subtitle">A Unified Video Eraser for Objects and Overlays</p>
           </div>
-          <div class="hero-summary">
-            <p>Remove a selected object, its shadow or reflection, or an on-screen overlay. One video generator reconstructs the scene using an object mask or a text instruction.</p>
-            <a class="button primary" href="#demo"><span class="play-icon" aria-hidden="true"></span> Explore demos</a>
-          </div>
+          <nav class="hero-links" aria-label="Start exploring">
+            <a class="button primary" id="hero-reveal" href="#demo"><span class="play-icon" aria-hidden="true"></span> Try the reveal</a>
+            <a class="button ghost" href="#trajectory">See four-step inference</a>
+          </nav>
         </div>
 
         <div class="demo" id="demo" aria-labelledby="demo-title">
-          <div class="demo-toolbar">
-            <h2 id="demo-title">Video comparisons</h2>
-            <div class="demo-tabs" role="tablist" aria-label="Video examples">
-              <button type="button" role="tab" id="tab-wall" aria-selected="true" aria-controls="demo-panel" data-demo="wall">Pedestrian</button>
-              <button type="button" role="tab" id="tab-workbench" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-demo="workbench">Mixed overlays</button>
-              <button type="button" role="tab" id="tab-japanese" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-demo="japanese">Subtitles</button>
-              <button type="button" role="tab" id="tab-logo" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-demo="logo">Logo</button>
-              <button type="button" role="tab" id="tab-football" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-demo="football">Football</button>
+          <div class="demo-main" id="demo-panel" role="tabpanel">
+            <div class="comparison-frame" id="comparison-frame">
+              <canvas id="compare-canvas" width="640" height="360" role="img" aria-label="Wipe comparison between input and model output"></canvas>
+              <video id="comparison-video" preload="none" muted playsinline loop hidden></video>
+              <div class="comparison-legend" aria-hidden="true"><span>Input</span><span>EraseAnything</span></div>
+              <div class="split-marker" aria-hidden="true"><span>‹&thinsp;›</span></div>
+              <input id="comparison-slider" type="range" min="0" max="100" value="58" aria-label="Input and output split" aria-describedby="case-description">
             </div>
+            <div class="demo-controls">
+              <button class="button play-button" type="button" id="play-comparison"><span class="play-icon" aria-hidden="true"></span><span>Play clip</span></button>
+              <button class="button replay-button" type="button" id="reveal-comparison"><span aria-hidden="true">↻</span> Replay reveal</button>
+              <p>Drag the divider to compare</p>
+            </div>
+            <p id="demo-status" class="sr-only" role="status"></p>
           </div>
-          <div id="demo-panel" role="tabpanel" aria-labelledby="tab-wall">
-            <figure class="comparison">
-              <div class="video-stage">
-                <video id="comparison-video" width="1280" height="360" controls muted playsinline preload="none" poster="./assets/demos/wall.webp" src="./assets/demos/wall.mp4" aria-describedby="case-description" aria-label="Pedestrian in a city plaza. Input on the left and EraseAnything on the right."></video>
-                <div class="video-labels" aria-hidden="true"><span>Input</span><span>EraseAnything</span></div>
-              </div>
-              <figcaption class="demo-note">
-                <div><strong id="case-title">Pedestrian in a city plaza</strong><p id="case-description">A pedestrian is removed from the moving shot, revealing the paving and facades behind them.</p></div>
-                <span id="case-input" class="case-input">Mask guided</span>
-              </figcaption>
-            </figure>
-          </div>
+          <aside class="demo-rail">
+            <h2 id="demo-title">Explore the edits</h2>
+            <div class="demo-tabs" id="case-tabs" role="tablist" aria-label="Recorded examples" aria-orientation="vertical"></div>
+            <div class="demo-note" aria-live="polite">
+              <span id="case-input" class="case-input"></span>
+              <h3 id="case-title"></h3>
+              <p id="case-description"></p>
+            </div>
+          </aside>
+          <noscript><p>Enable JavaScript to compare the clips and replay the sampling trajectory.</p></noscript>
         </div>
 
         <div class="credits" aria-label="Authors and affiliations">
           <p class="authors">Deshui Miao<sup>1</sup> <span>·</span> Yun Pei<sup>2</sup> <span>·</span> Xingsen Huang<sup>3</sup> <span>·</span> Haijun Zhang<sup>1</sup> <span>·</span> Xin Li<sup>4</sup> <span>·</span> Ming-Hsuan Yang<sup>5,6</sup></p>
           <p class="affiliations"><span><sup>1</sup> Harbin Institute of Technology, Shenzhen</span><span><sup>2</sup> Sun Yat-sen University, Shenzhen Campus</span><span><sup>3</sup> Hainan University</span><span><sup>4</sup> Peng Cheng Laboratory</span><span><sup>5</sup> University of California, Merced</span><span><sup>6</sup> Google</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section trajectory" id="trajectory" aria-labelledby="trajectory-title">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">Inference trajectory</p><h2 id="trajectory-title">Four updates to a clean frame.</h2></div>
+          <p>Step through the actual sampler state and its clean estimate for the same frame. Both views converge at the fourth update.</p>
+        </div>
+        <div class="trajectory-card">
+          <div class="trajectory-toolbar">
+            <div class="toggle-group" role="group" aria-label="Choose a sampling example">
+              <button type="button" data-trajectory-task="object" aria-pressed="false">Object removal</button>
+              <button type="button" data-trajectory-task="overlay" aria-pressed="true">Overlay removal</button>
+            </div>
+            <button type="button" class="button" id="replay-trajectory"><span aria-hidden="true">↻</span> Replay updates</button>
+          </div>
+          <div class="trajectory-frames" id="trajectory-frames" data-task="overlay">
+            <figure><div class="trajectory-image" id="state-image" role="img" aria-label="Euler state"></div><figcaption>Updated sampler state</figcaption></figure>
+            <figure><div class="trajectory-image" id="estimate-image" role="img" aria-label="Predicted clean frame"></div><figcaption>Predicted clean frame</figcaption></figure>
+          </div>
+          <div class="trajectory-steps" role="group" aria-label="Choose an Euler update">
+            <button type="button" data-step="0" aria-pressed="false">Input</button>
+            <button type="button" data-step="1" aria-pressed="true">Step 1</button>
+            <button type="button" data-step="2" aria-pressed="false">Step 2</button>
+            <button type="button" data-step="3" aria-pressed="false">Step 3</button>
+            <button type="button" data-step="4" aria-pressed="false">Step 4</button>
+          </div>
+          <p class="trajectory-note" id="trajectory-note" aria-live="polite"></p>
         </div>
       </div>
     </section>
@@ -89,7 +126,7 @@
           <article><h3>Localize from an instruction</h3><p>A training-only occupancy head teaches intermediate features to locate overlays when the input mask is empty.</p></article>
           <article><h3>Keep source evidence stable</h3><p>Asymmetric attention lets the reconstruction read source and selection features. Training through four updates optimizes the delivered output.</p></article>
         </div>
-        <button class="button sampling figure-trigger" type="button" data-figure="./assets/figures/sampling.webp" data-title="Four-step sampling" data-alt="Object and overlay removal across four Euler updates, showing both the updated latent and the predicted clean frame.">View four-step sampling</button>
+        <button class="button sampling figure-trigger" type="button" data-figure="./assets/figures/sampling.webp" data-title="Four-step sampling" data-alt="Object and overlay removal across four Euler updates, showing both the updated latent and the predicted clean frame.">Enlarge four-step figure</button>
       </div>
     </section>
 

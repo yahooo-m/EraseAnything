@@ -1,0 +1,135 @@
+[
+  {
+    "id": "mirror",
+    "title": "Person and mirror reflection",
+    "description": "EraseAnything removes the person and their reflection while retaining the sink and mirrored cabinets.",
+    "category": "Object + reflection",
+    "cue": "Mask guided",
+    "cue_example": "Remove the person and their reflection.",
+    "cue_type": "Object mask",
+    "split": 91,
+    "pair": {
+      "video": "mirror.mp4",
+      "poster": "mirror.webp",
+      "video_sha256": "dcf8c273f3966988b4fcfd0f1ac1d962262351bf5aafbcc0a346c79b2e1e2ee3",
+      "poster_sha256": "968935fdc8f197d4eeeb62b93a9f7c11f92da094d86e186634f8e766dc4da809",
+      "dimensions": [
+        1280,
+        360
+      ],
+      "frame_count": 171,
+      "fps": "30",
+      "duration": 5.7,
+      "poster_frame_zero_based": 35,
+      "layout": "input left, edited output right"
+    },
+    "provenance": {
+      "input": "promo/public/media/mirror-source.mp4",
+      "output": "promo/public/media/mirror-result.mp4",
+      "comparison_panel_crop": null,
+      "first_frame_zero_based": 0,
+      "catalog": "promo/work/media_manifest.json"
+    }
+  },
+  {
+    "id": "harbor",
+    "title": "Broadcast graphics over a harbor",
+    "description": "On-screen captions, the lower third and a channel logo disappear from moving aerial views of a container port.",
+    "category": "Broadcast overlays",
+    "cue": "Overlay removal",
+    "cue_example": "Remove the broadcast graphics.",
+    "cue_type": "Overlay removal example",
+    "split": 67,
+    "pair": {
+      "video": "harbor.mp4",
+      "poster": "harbor.webp",
+      "video_sha256": "4862896ee2dc9f29f58c0b67bbf5efb314d3d85c8af8297c243c178f37fd1bb9",
+      "poster_sha256": "0f2d9c6551aae66e5b89679bd76b796b4146cbe3c969e134dbba4950deeb1241",
+      "dimensions": [
+        1280,
+        360
+      ],
+      "frame_count": 97,
+      "fps": "30",
+      "duration": 3.233008,
+      "poster_frame_zero_based": 41,
+      "layout": "input left, edited output right"
+    },
+    "provenance": {
+      "input": "results/行进大湾区-广东卫视的标_compare.mp4",
+      "output": "results/行进大湾区-广东卫视的标_compare.mp4",
+      "comparison_panel_crop": [
+        2560,
+        720,
+        0,
+        72
+      ],
+      "first_frame_zero_based": 234,
+      "catalog": "film_20261123_v8/public/media/local-broadcast-provenance.json"
+    }
+  },
+  {
+    "id": "lantern",
+    "title": "Lantern and reflected light",
+    "description": "The lantern and its orange reflection disappear while the tile grid and ambient light remain visible.",
+    "category": "Object + light",
+    "cue": "Mask guided",
+    "cue_example": "Remove the lantern and its reflection.",
+    "cue_type": "Object mask",
+    "split": 54,
+    "pair": {
+      "video": "lantern.mp4",
+      "poster": "lantern.webp",
+      "video_sha256": "91b9e38a53502c42a0ea5327e11a96db014e4d0b2a8e77454de015fbb08729a5",
+      "poster_sha256": "8a8adb34e6dea418158fdef1339239654808a579263bf644631118c8f2f5b773",
+      "dimensions": [
+        1280,
+        360
+      ],
+      "frame_count": 171,
+      "fps": "30",
+      "duration": 5.7,
+      "poster_frame_zero_based": 57,
+      "layout": "input left, edited output right"
+    },
+    "provenance": {
+      "input": "promo/public/media/reflection-source.mp4",
+      "output": "promo/public/media/reflection-result.mp4",
+      "comparison_panel_crop": null,
+      "first_frame_zero_based": 0,
+      "catalog": "promo/work/media_manifest.json"
+    }
+  },
+  {
+    "id": "hindi",
+    "title": "Hindi subtitles and lower third",
+    "description": "Hindi captions and broadcast-style graphics are removed, revealing the red fabric and texture of the wall.",
+    "category": "Multilingual overlays",
+    "cue": "Instruction only",
+    "cue_example": "Remove the overlaid text and graphics.",
+    "cue_type": "Text only",
+    "split": 58,
+    "pair": {
+      "video": "hindi.mp4",
+      "poster": "hindi.webp",
+      "video_sha256": "5c532e09030d675788256a747e346ad41496870462ccd4b9eea6cab9d904e497",
+      "poster_sha256": "84ee4eade4cae5895f90eee0cb1051799b7b51d5511a447d75307c3aa4a9114f",
+      "dimensions": [
+        1280,
+        360
+      ],
+      "frame_count": 99,
+      "fps": "30",
+      "duration": 3.3,
+      "poster_frame_zero_based": 48,
+      "layout": "input left, edited output right"
+    },
+    "provenance": {
+      "input": "film_20261123_v8/public/media/application/hindi-source.mp4",
+      "output": "film_20261123_v8/public/media/application/hindi-result.mp4",
+      "comparison_panel_crop": null,
+      "first_frame_zero_based": 0,
+      "catalog": "film_20261123_v8/public/media/application/pair-provenance.json"
+    }
+  }
+]

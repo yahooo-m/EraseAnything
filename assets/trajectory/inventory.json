@@ -1,0 +1,54 @@
+{
+  "frame": 109,
+  "source_frame_size": [
+    832,
+    480
+  ],
+  "tile_size": [
+    416,
+    240
+  ],
+  "grid": [
+    3,
+    3
+  ],
+  "tile_order": [
+    "input",
+    "updated_1",
+    "updated_2",
+    "updated_3",
+    "updated_4",
+    "estimate_1",
+    "estimate_2",
+    "estimate_3",
+    "estimate_4"
+  ],
+  "cases": {
+    "object": {
+      "title": "Object removal",
+      "atlas": "object.webp",
+      "mask_condition": true,
+      "instruction": "Remove the object indicated by the mask and all of its associated shadows, reflections, and other visual effects. Preserve the background and all unrelated objects.",
+      "sigmas": [
+        1.0,
+        0.9377337694168091,
+        0.8341633677482605,
+        0.6277943253517151,
+        0.0
+      ]
+    },
+    "overlay": {
+      "title": "Overlay removal",
+      "atlas": "overlay.webp",
+      "mask_condition": false,
+      "instruction": "Remove all overlaid subtitles, logos, watermarks, and banners from the entire video. Preserve the original scene and all physical scene text.",
+      "sigmas": [
+        1.0,
+        0.9377337694168091,
+        0.8341633677482605,
+        0.6277943253517151,
+        0.0
+      ]
+    }
+  }
+}
