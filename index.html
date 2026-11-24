@@ -8,11 +8,16 @@
   <title>EraseAnything · A Unified Video Eraser</title>
   <link rel="icon" href="./assets/figures/icon.webp" type="image/webp">
   <link rel="stylesheet" href="./styles.css?v=3">
-  <link rel="stylesheet" href="./screening.css?v=3">
-  <link rel="stylesheet" href="./results.css?v=3">
-  <script defer src="./results.js?v=3"></script>
+  <link rel="stylesheet" href="./screening.css?v=4">
+  <link rel="stylesheet" href="./results.css?v=4">
+  <link rel="stylesheet" href="./qualitative-results.css?v=4">
+  <script defer src="./score-data-object.js?v=4"></script>
+  <script defer src="./score-data-overlay.js?v=4"></script>
+  <script defer src="./score-data-studies.js?v=4"></script>
+  <script defer src="./results.js?v=4"></script>
+  <script defer src="./qualitative-results.js?v=4"></script>
   <script src="./showcase.js?v=3" defer></script>
-  <script src="./script.js?v=3" defer></script>
+  <script src="./script.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -47,20 +52,16 @@
         </div>
         <figure class="premiere" id="demo" aria-labelledby="premiere-title">
           <div class="premiere-rim"><div class="reel-frame" id="reel-frame">
-            <video id="reel-video" muted playsinline preload="metadata" poster="./assets/premiere/outdoor.webp" src="./assets/premiere/outdoor.mp4" aria-label="Outdoor conversation. Original on the left and EraseAnything reconstruction on the right."></video>
+            <video id="reel-video" muted playsinline preload="metadata" poster="./assets/premiere/poolside-dialogue.webp" src="./assets/premiere/poolside-dialogue.mp4" aria-label="Poolside dialogue. Synchronized original footage and EraseAnything output."></video>
             <div class="reel-tags" aria-hidden="true"><span>Original</span><span>EraseAnything</span></div>
           </div></div>
           <figcaption class="reel-footer">
             <div class="reel-info"><span class="reel-kicker">Broadcast overlay removal</span><h2 id="premiere-title">Natural High <em>S4</em><span lang="zh-Hans">现在就出发4</span></h2></div>
-            <div class="reel-chapters" role="group" aria-label="Choose a broadcast scene">
-              <button type="button" data-scene="outdoor" aria-pressed="true"><span class="scene-thumb" style="background-image:url('./assets/premiere/outdoor.webp')"></span>Outdoor</button>
-              <button type="button" data-scene="courtyard" aria-pressed="false"><span class="scene-thumb" style="background-image:url('./assets/premiere/courtyard.webp')"></span>Courtyard</button>
-              <button type="button" data-scene="pool" aria-pressed="false"><span class="scene-thumb" style="background-image:url('./assets/premiere/pool.webp')"></span>Night pool</button>
-            </div>
+            <span class="shot-name">Poolside dialogue <span>2.24 s</span></span>
             <div class="reel-transport"><button type="button" id="reel-play" aria-label="Play featured clip"><span class="play-icon" aria-hidden="true"></span></button><input id="reel-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Featured clip position"><span id="reel-clock">0:00</span></div>
           </figcaption>
         </figure>
-        <div class="reel-caption"><p id="scene-note">The captions and show logo disappear. The lettering on the wooden sign stays in the scene.</p><a href="https://www.youtube.com/watch?v=P0njSUp1WGs">Source · Tencent Video</a></div>
+        <div class="reel-caption"><p id="scene-note">Two lines of dialogue appear in succession over the moving water. Compare the surface beneath the speaker’s name and subtitles.</p><a href="https://www.youtube.com/watch?v=P0njSUp1WGs">Source · Tencent Video</a></div>
       </div>
     </section>
 
@@ -161,41 +162,37 @@
     <section class="section results" id="results" aria-labelledby="results-title">
       <div class="container">
         <div class="section-heading">
-          <div><p class="eyebrow">Results</p><h2 id="results-title">Reconstruction quality</h2></div>
-          <p>Object removal is scored across the full frame. For mixed overlays, edit PSNR measures recovery inside the composited overlay.</p>
+          <div><p class="eyebrow">Results</p><h2 id="results-title">How does EraseAnything compare?</h2></div>
+          <p>Compare full-frame object reconstruction, recovery beneath overlays, and preservation of the surrounding scene.</p>
         </div>
-        <div class="score-explorer" id="score-explorer">
-          <div class="score-tabs" aria-label="Erasure task" role="tablist" hidden>
-            <button type="button" role="tab" id="score-tab-object" aria-controls="score-object" aria-selected="true">Object removal</button>
-            <button type="button" role="tab" id="score-tab-overlay" aria-controls="score-overlay" aria-selected="false" tabindex="-1">Mixed overlays</button>
-          </div>
-          <article class="score-panel" id="score-object">
-            <div class="score-heading"><h3>Object removal</h3><span>Full-frame PSNR · dB ↑</span></div>
-            <details class="score-data" open>
-              <summary>Data table</summary>
-              <div class="table-scroll"><table aria-label="Object removal full-frame PSNR in decibels">
-                <thead><tr><th scope="col">Benchmark</th><th scope="col">EffectErase</th><th scope="col">EraseAnything</th><th scope="col">Gain</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">ROSE</th><td>32.16</td><td><strong>34.31</strong></td><td class="gain">+2.15</td></tr>
-                  <tr><th scope="row">VOR-Eval</th><td>23.75</td><td><strong>25.39</strong></td><td class="gain">+1.64</td></tr>
-                </tbody>
-              </table></div>
-            </details>
-          </article>
-          <article class="score-panel" id="score-overlay">
-            <div class="score-heading"><h3>EraseKeep-Bench</h3><span>Edit PSNR · dB ↑</span></div>
-            <details class="score-data" open>
-              <summary>Data table</summary>
-              <div class="table-scroll"><table aria-label="Mixed overlay edit PSNR in decibels">
-                <thead><tr><th scope="col">Clips</th><th scope="col">Box-guided ProPainter</th><th scope="col">EraseAnything</th><th scope="col">Gain</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">Short</th><td>26.52</td><td><strong>30.32</strong></td><td class="gain">+3.80</td></tr>
-                  <tr><th scope="row">Long</th><td>23.20</td><td><strong>26.51</strong></td><td class="gain">+3.31</td></tr>
-                </tbody>
-              </table></div>
-            </details>
+        <div class="result-highlights">
+          <div><span>ROSE · object PSNR</span><strong>+2.15 <small>dB</small></strong><span>over EffectErase</span></div>
+          <div><span>VOR-Eval · object PSNR</span><strong>+1.64 <small>dB</small></strong><span>over EffectErase</span></div>
+          <div><span>EraseKeep-Bench · edit PSNR</span><strong>+3.74 <small>dB</small></strong><span>over box-guided ProPainter on 200 mixed clips</span></div>
+        </div>
+        <div id="score-explorer" class="score-explorer" hidden>
+          <div id="score-groups" class="score-tabs" role="tablist" aria-label="Result groups"></div>
+          <article id="score-panel" role="tabpanel" class="score-panel">
+            <div class="score-tools">
+              <label><span id="dataset-label">Evaluation</span>
+                <select id="score-dataset"></select>
+              </label>
+              <div role="group" aria-label="Result view" class="score-views">
+                <button type="button" data-view="table" aria-pressed="true">Table</button>
+                <button type="button" data-view="chart" aria-pressed="false">Ranked chart</button>
+              </div>
+            </div>
+            <p id="score-context"></p>
+            <div id="score-table" class="score-scroll" role="region" aria-label="Score table" tabindex="0"></div>
+            <div id="score-chart" hidden>
+              <label class="chart-metric">Plot metric <select id="score-metric"></select></label>
+              <div id="metric-ranking"></div>
+            </div>
+            <div class="score-foot"><span id="score-footnote"></span><a href="./assets/results.csv" download>Download all scores (CSV)</a></div>
           </article>
         </div>
+        <noscript><p><a href="./assets/results.csv" download>Download the full comparison tables (CSV)</a></p></noscript>
+        <div id="visual-results"></div>
       </div>
     </section>
 

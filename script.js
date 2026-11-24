@@ -14,16 +14,10 @@ stacked.height = 720;
 stacked.setAttribute('aria-hidden', 'true');
 reelFrame.insertBefore(stacked, reel.nextSibling);
 const stackedContext = stacked.getContext('2d', {alpha:false});
-const scenes = {
-  outdoor: 'The captions and show logo disappear. The lettering on the wooden sign stays in the scene.',
-  courtyard: 'Large animated lettering and a name banner clear from the cooking sequence, revealing the food underneath.',
-  pool: 'Animated captions disappear above the swimmers while water, reflections and faces remain in view.'
-};
 let scenePoster;
 let reelTick;
 let wantsReel = !reducedMotion.matches;
 let reelVisible = false;
-let sceneId = 'outdoor';
 
 function drawStacked() {
   if (!narrowScreen.matches || !stackedContext) return;
@@ -68,26 +62,12 @@ function reelTime() {
   reelSeek.value = reel.duration > 0 ? current / reel.duration * 100 : 0;
   reelSeek.setAttribute('aria-valuetext', current.toFixed(1) + ' seconds');
 }
-const sceneButtons = [...document.querySelectorAll('[data-scene]')];
-function chooseScene(button) {
-  if (sceneId === button.dataset.scene) return;
-  sceneId = button.dataset.scene;
-  const base = './assets/premiere/' + sceneId;
-  reel.poster = base + '.webp';
-  reel.src = base + '.mp4';
-  reel.setAttribute('aria-label', button.textContent + '. Matched original and model output.');
-  loadScenePoster();
-  reelTime();
-  for (const choice of sceneButtons) choice.setAttribute('aria-pressed', choice === button);
-  document.querySelector('#scene-note').textContent = scenes[sceneId];
-  reconcileReel();
-}
-for (const button of sceneButtons) button.addEventListener('click', () => chooseScene(button));
 reel.addEventListener('ended', () => {
-  const current = sceneButtons.findIndex(button => button.dataset.scene === sceneId);
-  chooseScene(sceneButtons[(current + 1) % sceneButtons.length]);
+  wantsReel = false;
+  reelPlay.setAttribute('aria-label', 'Replay featured clip');
 });
 reelPlay.addEventListener('click', () => {
+  if (reel.ended) reel.currentTime = 0;
   wantsReel = reel.paused;
   reconcileReel();
 });

@@ -1,0 +1,91 @@
+{
+  "archive": "film_20261123_v8/public/comparisons",
+  "railing": {
+    "frame": 430,
+    "seconds": 17.2,
+    "source_size": [
+      854,
+      480
+    ],
+    "display_crop_xywh": [
+      180,
+      235,
+      180,
+      120
+    ]
+  },
+  "mirror-lamp": {
+    "frame": 45,
+    "seconds": 3.0,
+    "source_size": [
+      1920,
+      1080
+    ],
+    "web_size": [
+      960,
+      540
+    ]
+  },
+  "files": [
+    {
+      "file": "railing-clean.webp",
+      "source": "railing/clean.png",
+      "source_sha256": "403df71fc8c4dbfe80acdb4a50c0d0f02cb623f151f5815be17b257ea043e5cc"
+    },
+    {
+      "file": "railing-diffueraser.webp",
+      "source": "railing/diffueraser.png",
+      "source_sha256": "47371bf86b4e2462e0d4209bb90a822e8bd6ce83ef08fcfeaeb720ada8318a4f"
+    },
+    {
+      "file": "railing-input.webp",
+      "source": "railing/input.png",
+      "source_sha256": "1fda275a929493e0f795868f45d284801e83df89cc2a37b9ed2b8e2b9f69909f"
+    },
+    {
+      "file": "railing-minimax.webp",
+      "source": "railing/minimax.png",
+      "source_sha256": "9b1034f163f0b4e11d4fbff88eb6c359d351ac139217a59feea44f7f86a40db7"
+    },
+    {
+      "file": "railing-ours.webp",
+      "source": "railing/ours.png",
+      "source_sha256": "efab581c43205424a39bba725dc981a3eabe6a82336adc808b163dacc6d93393"
+    },
+    {
+      "file": "railing-propainter.webp",
+      "source": "railing/propainter.png",
+      "source_sha256": "8ae4a4c2b653953cfa7077f049a6b232ea11156a48f153515ed86d99b95c5262"
+    },
+    {
+      "file": "mirror-lamp-clean.webp",
+      "source": "mirror-lamp/045/clean.png",
+      "source_sha256": "9d4821136b35fcc170ed2aeacf51659592a85012931b7326d99a939716972ab1"
+    },
+    {
+      "file": "mirror-lamp-effecterase.webp",
+      "source": "mirror-lamp/045/effecterase.png",
+      "source_sha256": "6ab85dea7f746cb6a9c7c1de35f1e8a5783245ed76fb9fc24b167cb9a0d2c10c"
+    },
+    {
+      "file": "mirror-lamp-input.webp",
+      "source": "mirror-lamp/045/input.png",
+      "source_sha256": "e212a0d9efd9ea087d751ca42e4e4475b1b6d1d6f8caa8a57feee47af8b4fc95"
+    },
+    {
+      "file": "mirror-lamp-minimax.webp",
+      "source": "mirror-lamp/045/minimax.png",
+      "source_sha256": "0fcef9e7275f3bcc3501963c1bcf322fabbace910659600811d27c8d9f0e190f"
+    },
+    {
+      "file": "mirror-lamp-ours.webp",
+      "source": "mirror-lamp/045/ours.png",
+      "source_sha256": "92797beca4523332ad0d72213b4960f704f03ae01efa7b67f90311040a25bdb5"
+    },
+    {
+      "file": "mirror-lamp-rose.webp",
+      "source": "mirror-lamp/045/rose.png",
+      "source_sha256": "488ab23efe199e84a7a8c304a310388394bd731da65f9c5340f1b4982ef91c62"
+    }
+  ]
+}
