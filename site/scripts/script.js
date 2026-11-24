@@ -270,12 +270,16 @@ expand.addEventListener('click', () => {
 });
 filterGallery();
 
-document.querySelector('#open-film').addEventListener('click', event => {
-  event.preventDefault();
-  if (!film.hasAttribute('src')) film.src = event.currentTarget.href;
-  filmDialog.showModal();
-  film.play().catch(() => {});
-});
+for (const link of document.querySelectorAll('a[data-film-title]')) {
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (film.src !== link.href) film.src = link.href;
+    document.querySelector('#film-title').textContent = 'EraseAnything · ' + link.dataset.filmTitle;
+    filmDialog.showModal();
+    film.play().catch(() => {});
+  });
+}
 filmDialog.addEventListener('close', () => { film.pause(); });
 for (const dialog of document.querySelectorAll('dialog')) {
   dialog.addEventListener('click', event => {

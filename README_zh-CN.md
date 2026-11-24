@@ -12,7 +12,8 @@
 
 <p>
   <a href="#预览项目页"><img alt="Project page preview guide" src="https://img.shields.io/badge/Project_page-Preview-34766a"></a>
-  <a href="assets/film/research-film.mp4"><img alt="Narrated project film" src="https://img.shields.io/badge/Demo-Video-476893"></a>
+  <a href="assets/film/promo.mp4"><img alt="宣传片" src="https://img.shields.io/badge/Trailer-1m14s-2f756a"></a>
+  <a href="assets/film/research-film.mp4"><img alt="英文解说研究影片" src="https://img.shields.io/badge/Research_film-Video-476893"></a>
   <a href="assets/results.csv"><img alt="Benchmark results in CSV" src="https://img.shields.io/badge/Results-CSV-725a91"></a>
   <a href="#发布进度"><img alt="Research code pending release" src="https://img.shields.io/badge/Code-Pending_release-5c636c"></a>
 </p>
@@ -35,7 +36,7 @@
 
 ## 发布进度
 
-- [x] 项目页源码、[英文解说视频](assets/film/research-film.mp4)和[评测结果](assets/results.csv)
+- [x] 项目页源码、[宣传片](assets/film/promo.mp4)、[英文解说研究影片](assets/film/research-film.mp4)和[评测结果](assets/results.csv)
 - [ ] **研究代码待发布**
 
 ## 主要结果

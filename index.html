@@ -28,7 +28,7 @@
   <script defer src="./site/scripts/task-previews.js?v=7"></script>
   <script defer src="./site/scripts/qualitative-results.js?v=4"></script>
   <script src="./site/scripts/showcase.js?v=5" defer></script>
-  <script src="./site/scripts/script.js?v=7" defer></script>
+  <script src="./site/scripts/script.js?v=8" defer></script>
   <script src="./site/scripts/method-motion.js?v=6" defer></script>
 </head>
 <body>
@@ -58,8 +58,9 @@
             <p class="affiliations"><span><sup>1</sup> Harbin Institute of Technology, Shenzhen</span><span><sup>2</sup> Sun Yat-sen University, Shenzhen Campus</span><span><sup>3</sup> Hainan University</span><span><sup>4</sup> Peng Cheng Laboratory</span><span><sup>5</sup> University of California, Merced</span><span><sup>6</sup> Google</span></p>
           </div>
           <div class="resource-links">
-            <a class="pill active" href="#demo"><span class="icon-grid" aria-hidden="true"></span>Showreel</a>
-            <a class="pill" id="open-film" href="./assets/film/research-film.mp4"><span class="play-icon" aria-hidden="true"></span>Project film</a>
+            <a class="pill active" data-film-title="Promo video" href="./assets/film/promo.mp4"><span class="play-icon" aria-hidden="true"></span>Watch trailer · 1:14</a>
+            <a class="pill" id="open-film" data-film-title="Research film" href="./assets/film/research-film.mp4"><span class="play-icon" aria-hidden="true"></span>Research film</a>
+            <a class="pill" href="#demo"><span class="icon-grid" aria-hidden="true"></span>Showreel</a>
             <a class="pill" href="#results">Results</a>
           </div>
         </div>
@@ -283,8 +284,8 @@
     <p id="case-description"></p><p id="demo-status" class="sr-only" role="status"></p>
   </dialog>
   <dialog class="film-dialog" id="film-dialog" aria-labelledby="film-title">
-    <div class="dialog-header"><h2 id="film-title">EraseAnything · Project film</h2><form method="dialog"><button class="dismiss" aria-label="Close project film">×</button></form></div>
-    <video id="film-video" controls playsinline preload="none" aria-label="Five-minute research film with English narration and subtitles"></video>
+    <div class="dialog-header"><h2 id="film-title">EraseAnything · Project film</h2><form method="dialog"><button class="dismiss" aria-label="Close video">×</button></form></div>
+    <video id="film-video" controls playsinline preload="none" aria-labelledby="film-title"></video>
   </dialog>
   <dialog id="figure-dialog" aria-labelledby="figure-title">
     <div class="dialog-header"><h2 id="figure-title"></h2><form method="dialog"><button class="button" autofocus>Close</button></form></div>
