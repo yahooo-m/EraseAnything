@@ -1,34 +1,37 @@
 [
   {
     "id": "mirror",
-    "title": "Person and mirror reflection",
-    "description": "EraseAnything removes the person and their reflection while retaining the sink and mirrored cabinets.",
-    "category": "Object + reflection",
+    "title": "The bedside lamp",
+    "description": "The lamp disappears from the cabinet, and its warm glow fades from the wall. The picture frame and cabinet handles stay in place.",
+    "category": "Object + lighting",
     "cue": "Mask guided",
-    "cue_example": "Remove the person and their reflection.",
+    "cue_example": "Remove the bedside lamp.",
     "cue_type": "Object mask",
-    "split": 91,
+    "split": 64,
     "pair": {
       "video": "mirror.mp4",
       "poster": "mirror.webp",
-      "video_sha256": "dcf8c273f3966988b4fcfd0f1ac1d962262351bf5aafbcc0a346c79b2e1e2ee3",
-      "poster_sha256": "968935fdc8f197d4eeeb62b93a9f7c11f92da094d86e186634f8e766dc4da809",
+      "video_sha256": "f6a655f38203f945c83a9750794e0724cbcfdb9ad58589b11417692f989a9035",
+      "poster_sha256": "dfb4edd89e7ffa9c23f8873642c1c8c464396cdc5a56ff7e8773c5565664c729",
       "dimensions": [
         1280,
         360
       ],
-      "frame_count": 171,
-      "fps": "30",
-      "duration": 5.7,
-      "poster_frame_zero_based": 35,
+      "frame_count": 90,
+      "fps": "15",
+      "duration": 6.0,
+      "poster_frame_zero_based": 15,
       "layout": "input left, edited output right"
     },
     "provenance": {
-      "input": "promo/public/media/mirror-source.mp4",
-      "output": "promo/public/media/mirror-result.mp4",
+      "case_id": "ROSE/light_source/example-3.mp4",
+      "input": "UnderEraser/dataset/ROSE/Benchmark/light_source/Unedited/example-3.mp4",
+      "output": "outputs/benchmark_object_step16000_20261106/samples/ROSE/light_source/example-3/prediction.mp4",
+      "input_sha256": "2dcfa94e28a1f3c4e1d35cc6318d9e20e7e771d3c8eee51e4a432f971402b2a6",
+      "output_sha256": "a88c19335bb7f413f6cbc6b641c74dfdf5e7336a76e73277fbdc409726f60746",
       "comparison_panel_crop": null,
       "first_frame_zero_based": 0,
-      "catalog": "promo/work/media_manifest.json"
+      "catalog": "outputs/benchmark_object_step16000_20261106/samples/ROSE/light_source/example-3/inference.json"
     }
   },
   {

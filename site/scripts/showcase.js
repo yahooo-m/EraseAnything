@@ -37,12 +37,12 @@ const showcaseExamples = [
   },
   {
     "id": "mirror",
-    "title": "Person and mirror reflection",
-    "description": "EraseAnything removes the person and their reflection while retaining the sink and mirrored cabinets.",
-    "category": "Object + reflection",
+    "title": "The bedside lamp",
+    "description": "The lamp disappears from the cabinet, and its warm glow fades from the wall. The picture frame and cabinet handles stay in place.",
+    "category": "Object + lighting",
     "group": "object",
     "path": "./assets/showcase/mirror",
-    "split": 72
+    "split": 64
   },
   {
     "id": "japanese",
