@@ -1,0 +1,80 @@
+{
+  "panels": "Matched original on the left and recorded EraseAnything prediction on the right, each fitted to 640 × 360 at native cadence. The same view is used on both panels.",
+  "clips": [
+    {
+      "task": "subtitle",
+      "case_id": "dev_video_145_subtitle",
+      "asset": "subtitle",
+      "input": "benchmark/eraseanything_long_v1/source/video_145/subtitle.mkv",
+      "prediction": "outputs/benchmark_comparison_long_v1_20261102/samples/erase_step11000/dev_video_145_subtitle/prediction.mkv",
+      "start_frame": 42,
+      "frames": 116,
+      "fps": "24000/1001",
+      "view": "full frame",
+      "note": "Two-line English dialogue over the kitchen counter.",
+      "video_sha256": "7e96d82bb47ea3b5c7e8bb290f63e40a6ae1d2c7885d8945e49c221dfedb580f",
+      "poster_sha256": "706c2e1300bae51d59c7e0e5657b41ed00d2b3a833258df15b85d602baf5c526"
+    },
+    {
+      "task": "logo",
+      "case_id": "dev_zh_drama_ab12aafb_logo",
+      "asset": "logo",
+      "input": "benchmark/eraseanything_long_v1/source/zh_drama_ab12aafb/logo.mkv",
+      "prediction": "outputs/benchmark_comparison_long_v1_20261102/samples/erase_step11000/dev_zh_drama_ab12aafb_logo/prediction.mkv",
+      "start_frame": 51,
+      "frames": 115,
+      "fps": "25",
+      "view": "crop=trunc(iw*.62/2)*2:trunc(ih*.62/2)*2:iw-ow:0",
+      "note": "The top-right television logo over the garden foliage.",
+      "video_sha256": "15acb69d9b713ef6a863017b67dbf836c4378386b71ef417758f486932cb94b4",
+      "poster_sha256": "18b0bac4317f316b979b85deb19e060c90da097b8e2d420beed09b201928a8dd"
+    },
+    {
+      "task": "watermark",
+      "case_id": "dev_video_16_watermark",
+      "asset": "watermark",
+      "input": "benchmark/eraseanything_long_v1/source/video_16/watermark.mkv",
+      "prediction": "outputs/benchmark_comparison_long_v1_20261102/samples/erase_step11000/dev_video_16_watermark/prediction.mkv",
+      "start_frame": 638,
+      "frames": 116,
+      "fps": "24000/1001",
+      "view": "crop=trunc(iw*.58/2)*2:trunc(ih*.58/2)*2:(iw-ow)/2:(ih-oh)/2",
+      "note": "Translucent lettering crosses the drawing as the pencil moves.",
+      "video_sha256": "e70a283a4db9d82792c3f95341647f4d02c2a85b000013630a8d18ed82f42e53",
+      "poster_sha256": "4048c39bfbc6b1962d811c1d5c7590851f9e3e633af85b6888c37683bf86036f"
+    },
+    {
+      "task": "banner",
+      "case_id": "dev_platform_douyin_editorial_banner",
+      "asset": "banner",
+      "input": "benchmark/eraseanything_long_v1/source/platform_douyin_editorial/banner.mkv",
+      "prediction": "outputs/benchmark_comparison_long_v1_20261102/samples/erase_step11000/dev_platform_douyin_editorial_banner/prediction.mkv",
+      "start_frame": 52,
+      "frames": 116,
+      "fps": "25",
+      "view": "full frame",
+      "note": "A dark lower-third strip covers the speaker’s shirt.",
+      "video_sha256": "05127953f4698e82f6353918cbea88f8d5b7fe579652e68d7466bb7868926e50",
+      "poster_sha256": "e8c7a372632f3f139dd515785f2eac75afacd8f38e11e2f7d6df634196848841"
+    },
+    {
+      "task": "identity",
+      "case_id": "dev_platform_tencent_variety_identity",
+      "asset": "keep",
+      "input": "benchmark/eraseanything_long_v1/source/platform_tencent_variety/identity.mkv",
+      "prediction": "outputs/benchmark_comparison_long_v1_20261102/samples/erase_step11000/dev_platform_tencent_variety_identity/prediction.mkv",
+      "start_frame": 60,
+      "frames": 115,
+      "fps": "25",
+      "view": "full frame",
+      "note": "A clean input with no overlay to erase.",
+      "video_sha256": "8172c80b20af1551234f3412715590ee7f3e2f9d77da5164c96f18e505a61cbc",
+      "poster_sha256": "084cfff1653c7521fe390a3675b2079410925c861e763769b3d6bcd335a29c06"
+    }
+  ],
+  "additional_paired_videos": {
+    "object": "../collection/chess.mp4",
+    "mixed": "../collection/japanese.mp4"
+  },
+  "additional_provenance": "../collection/inventory.json"
+}

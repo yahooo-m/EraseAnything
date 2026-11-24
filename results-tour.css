@@ -69,3 +69,11 @@
   #score-tour { width:2rem; height:2rem; padding:0; }
   #score-tour span:last-child { display:none; }
 }
+
+#score-example-link { color:#aee6d1; font-size:.81rem; text-decoration:underline; text-underline-offset:.22em; }
+#task-previews { scroll-margin-top:4.5rem; }
+@media(max-width:760px) {
+  .score-panel[data-view=chart] .score-summary { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:.35rem .75rem; }
+  .score-panel[data-view=chart] #score-reading { grid-row:span 2; }
+  #score-example-link { font-size:.74rem; }
+}

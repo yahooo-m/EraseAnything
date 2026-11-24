@@ -7,6 +7,7 @@
   const chartRegion = document.querySelector('#score-chart');
   const chartBody = document.querySelector('#metric-ranking');
   const reading = document.querySelector('#score-reading');
+  const exampleLink = document.querySelector('#score-example-link');
   const viewButtons = [...root.querySelectorAll('[data-view]')];
   const groups = [
     { id: 'object', label: 'Object removal', data: window.objectEvidence },
@@ -178,6 +179,8 @@
   function showDataset(resetMetric = false) {
     dataset = activeGroup.data.find(item => item.id === datasetMenu.value);
     document.querySelector('#score-context').textContent = dataset.description;
+    const hasExample = ['object','subtitle','logo','watermark','banner','overlay','keep'].includes(activeGroup.id);
+    exampleLink.hidden = !hasExample;
     const previousMetric = resetMetric ? null : metricMenu.value;
     fillMenu(metricMenu, dataset.metrics.map(metric => ({
       id: metric.key,
@@ -186,7 +189,7 @@
     if (dataset.metrics.some(metric => metric.key === previousMetric)) metricMenu.value = previousMetric;
     makeTable();
     changeView(view);
-    document.dispatchEvent(new CustomEvent('scoretaskchange', {detail:{group:activeGroup.id, dataset:dataset.id}}));
+    document.dispatchEvent(new CustomEvent('scoretaskchange', {detail:{group:activeGroup.id, dataset:dataset.id, manual:!touring}}));
   }
   function chooseGroup(index, datasetId) {
     activeGroup = groups[index];
@@ -248,6 +251,10 @@
       scheduleTour();
     }, dwell);
   }
+  exampleLink.addEventListener('click', () => {
+    holdTour();
+    document.dispatchEvent(new CustomEvent('scoretaskchange', {detail:{group:activeGroup.id, dataset:dataset.id, manual:!touring}}));
+  });
   tourButton.addEventListener('click', () => {
     if (tourButton.dataset.playing === 'true') { holdTour(); return; }
     touring = true;
