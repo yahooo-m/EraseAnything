@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7faf5">
+  <meta name="description" content="EraseAnything is a unified video eraser for mask-guided object removal and instruction-only overlay removal. Explore real comparisons, the method, and EraseKeep-Bench.">
+  <title>EraseAnything · A Unified Video Eraser</title>
+  <link rel="icon" href="./assets/figures/icon.webp" type="image/webp">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img src="./assets/figures/mascot.webp" alt="" width="34" height="34">
+        EraseAnything
+      </a>
+      <nav aria-label="Project">
+        <a href="#demo">Demo</a><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a>
+      </nav>
+      <a class="header-cite" href="#citation">Cite</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="intro" id="top" aria-labelledby="project-title">
+      <div class="container">
+        <div class="hero">
+          <div class="hero-title">
+            <h1 id="project-title">Erase<span>Anything</span></h1>
+            <p class="subtitle">A Unified Video Eraser for<br class="wide-only"> Objects and Overlays</p>
+          </div>
+          <div class="hero-summary">
+            <p>Remove a selected object, its shadow or reflection, or an on-screen overlay. One video generator reconstructs the scene using an object mask or a text instruction.</p>
+            <a class="button primary" href="#demo"><span class="play-icon" aria-hidden="true"></span> Explore demos</a>
+          </div>
+        </div>
+
+        <div class="demo" id="demo" aria-labelledby="demo-title">
+          <div class="demo-toolbar">
+            <h2 id="demo-title">Video comparisons</h2>
+            <div class="demo-tabs" role="tablist" aria-label="Video examples">
+              <button type="button" role="tab" id="tab-wall" aria-selected="true" aria-controls="demo-panel" data-demo="wall">Pedestrian</button>
+              <button type="button" role="tab" id="tab-workbench" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-demo="workbench">Mixed overlays</button>
+              <button type="button" role="tab" id="tab-japanese" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-demo="japanese">Subtitles</button>
+              <button type="button" role="tab" id="tab-logo" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-demo="logo">Logo</button>
+              <button type="button" role="tab" id="tab-football" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-demo="football">Football</button>
+            </div>
+          </div>
+          <div id="demo-panel" role="tabpanel" aria-labelledby="tab-wall">
+            <figure class="comparison">
+              <div class="video-stage">
+                <video id="comparison-video" width="1280" height="360" controls muted playsinline preload="none" poster="./assets/demos/wall.webp" src="./assets/demos/wall.mp4" aria-describedby="case-description" aria-label="Pedestrian in a city plaza. Input on the left and EraseAnything on the right."></video>
+                <div class="video-labels" aria-hidden="true"><span>Input</span><span>EraseAnything</span></div>
+              </div>
+              <figcaption class="demo-note">
+                <div><strong id="case-title">Pedestrian in a city plaza</strong><p id="case-description">A pedestrian is removed from the moving shot, revealing the paving and facades behind them.</p></div>
+                <span id="case-input" class="case-input">Mask guided</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="credits" aria-label="Authors and affiliations">
+          <p class="authors">Deshui Miao<sup>1</sup> <span>·</span> Yun Pei<sup>2</sup> <span>·</span> Xingsen Huang<sup>3</sup> <span>·</span> Haijun Zhang<sup>1</sup> <span>·</span> Xin Li<sup>4</sup> <span>·</span> Ming-Hsuan Yang<sup>5,6</sup></p>
+          <p class="affiliations"><span><sup>1</sup> Harbin Institute of Technology, Shenzhen</span><span><sup>2</sup> Sun Yat-sen University, Shenzhen Campus</span><span><sup>3</sup> Hainan University</span><span><sup>4</sup> Peng Cheng Laboratory</span><span><sup>5</sup> University of California, Merced</span><span><sup>6</sup> Google</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="method" aria-labelledby="method-title">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">Method</p><h2 id="method-title">Select the target.<br>Reconstruct the scene.</h2></div>
+          <p>A mask can miss a shadow. An overlay instruction gives no coordinates. Paired clean video teaches the model which pixels should change and which should stay.</p>
+        </div>
+        <figure class="figure-card">
+          <button class="figure-trigger" type="button" data-figure="./assets/figures/method.webp" data-title="EraseAnything architecture" aria-label="Enlarge the EraseAnything architecture">
+            <img src="./assets/figures/method.webp" alt="Architecture showing condition encoding, asymmetric DiT streams, the four-step trajectory, and training supervision." loading="lazy">
+            <span class="zoom">Enlarge</span>
+          </button>
+          <figcaption>A shared diffusion transformer reads source, selection, and semantic context through four Euler updates.</figcaption>
+        </figure>
+        <div class="method-notes">
+          <article><h3>Learn the complete edit</h3><p>Differences between the input and paired clean video give extra weight to associated changes such as shadows and reflections.</p></article>
+          <article><h3>Localize from an instruction</h3><p>A training-only occupancy head teaches intermediate features to locate overlays when the input mask is empty.</p></article>
+          <article><h3>Keep source evidence stable</h3><p>Asymmetric attention lets the reconstruction read source and selection features. Training through four updates optimizes the delivered output.</p></article>
+        </div>
+        <button class="button sampling figure-trigger" type="button" data-figure="./assets/figures/sampling.webp" data-title="Four-step sampling" data-alt="Object and overlay removal across four Euler updates, showing both the updated latent and the predicted clean frame.">View four-step sampling</button>
+      </div>
+    </section>
+
+    <section class="section benchmark" id="benchmark" aria-labelledby="benchmark-title">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">Benchmark</p><h2 id="benchmark-title">EraseKeep-Bench</h2></div>
+          <p>Every background has matched overlay variants and a clean target. The compositing mask lets us measure recovery under an overlay separately from preservation elsewhere.</p>
+        </div>
+        <dl class="benchmark-stats">
+          <div><dt>1,200</dt><dd>Paired variants</dd></div><div><dt>200</dt><dd>Backgrounds</dd></div><div><dt>6</dt><dd>Task variants</dd></div><div><dt>9</dt><dd>Spoken languages</dd></div>
+        </dl>
+        <figure class="figure-card">
+          <button class="figure-trigger" type="button" data-figure="./assets/figures/benchmark.webp" data-title="EraseKeep-Bench construction" aria-label="Enlarge the benchmark construction figure">
+            <img src="./assets/figures/benchmark.webp" alt="EraseKeep-Bench construction, six overlay and identity variants, and the distribution of backgrounds and spoken languages." loading="lazy">
+            <span class="zoom">Enlarge</span>
+          </button>
+          <figcaption>The 200 mixed-overlay cases include 180 short videos and 20 long videos. Identity controls measure preservation on unchanged inputs.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section results" id="results" aria-labelledby="results-title">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">Results</p><h2 id="results-title">Reconstruction gains</h2></div>
+          <p>We compare object removal on ROSE and VOR-Eval, and measure recovery inside the annotated overlay support on EraseKeep-Bench.</p>
+        </div>
+        <div class="result-grid">
+          <article class="result-card">
+            <h3>Object removal</h3>
+            <p>PSNR versus EffectErase</p>
+            <div class="table-scroll">
+              <table aria-label="Object removal PSNR">
+                <thead><tr><th scope="col">Benchmark</th><th scope="col">Baseline</th><th scope="col">EraseAnything</th><th scope="col">Gain</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">ROSE</th><td>32.16</td><td><strong>34.31</strong></td><td class="gain">+2.15</td></tr>
+                  <tr><th scope="row">VOR-Eval</th><td>23.75</td><td><strong>25.39</strong></td><td class="gain">+1.64</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="result-card">
+            <h3>Mixed overlays</h3>
+            <p>Edit PSNR versus box-guided ProPainter</p>
+            <div class="table-scroll">
+              <table aria-label="Mixed overlay Edit PSNR">
+                <thead><tr><th scope="col">Clips</th><th scope="col">Baseline</th><th scope="col">EraseAnything</th><th scope="col">Gain</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Short</th><td>26.52</td><td><strong>30.32</strong></td><td class="gain">+3.80</td></tr>
+                  <tr><th scope="row">Long</th><td>23.20</td><td><strong>26.51</strong></td><td class="gain">+3.31</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+        <p class="table-note">PSNR and gains are in dB. The short and long results use the same instruction-only erasure setting.</p>
+      </div>
+    </section>
+
+    <section class="section citation" id="citation" aria-labelledby="citation-title">
+      <div class="container citation-grid">
+        <div><p class="eyebrow">Citation</p><h2 id="citation-title">BibTeX</h2></div>
+        <div class="bib">
+          <button class="button copy" id="copy-citation" type="button">Copy BibTeX</button>
+          <span class="sr-only" id="copy-status" role="status"></span>
+          <pre><code id="bibtex">@misc{miao2026eraseanything,
+  title  = {EraseAnything: A Unified Video Eraser for Objects and Overlays},
+  author = {Miao, Deshui and Pei, Yun and Huang, Xingsen and
+            Zhang, Haijun and Li, Xin and Yang, Ming-Hsuan},
+  year   = {2026}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><a class="brand" href="#top"><img src="./assets/figures/mascot.webp" alt="" width="30" height="30">EraseAnything</a><a href="#top">Back to top</a></div></footer>
+
+  <dialog id="figure-dialog" aria-labelledby="figure-title">
+    <div class="dialog-header"><h2 id="figure-title"></h2><form method="dialog"><button class="button" autofocus>Close</button></form></div>
+    <img id="enlarged-figure" alt="">
+  </dialog>
+</body>
+</html>
