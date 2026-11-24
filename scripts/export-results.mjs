@@ -2,7 +2,7 @@
 import {writeFile} from 'node:fs/promises';
 
 globalThis.window = {};
-for (const file of ['object', 'overlay', 'tasks', 'studies']) await import('../score-data-' + file + '.js');
+for (const file of ['object', 'overlay', 'tasks', 'studies']) await import('../site/scripts/score-data-' + file + '.js');
 
 const {objectEvidence, overlayEvidence, identityEvidence, speedEvidence, studyEvidence} = window;
 const groups = [
