@@ -38,7 +38,7 @@ nav a:hover, .footer-inner > a:last-child:hover { color: var(--green); text-deco
 
 .intro { background: radial-gradient(ellipse at 87% 0%, #e6f1e4, transparent 61%), var(--paper); padding-bottom: 3.25rem; }
 .hero { min-height: 17rem; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(15rem, .6fr); gap: 3rem; align-items: end; padding: clamp(2.7rem, 5.6vw, 5rem) 0 2.7rem; }
-.hero h1 { font-family: var(--display); font-size: clamp(3.5rem, 7.3vw, 7.2rem); line-height: .99; letter-spacing: -.075em; font-weight: 790; white-space: nowrap; }
+.hero h1 { font-family: var(--display); font-size: clamp(3.5rem, 7.15vw, 7.05rem); line-height: 1; letter-spacing: -.055em; font-weight: 750; white-space: nowrap; }
 .hero h1 span { color: var(--green); }
 .subtitle { font-family: var(--display); font-size: clamp(1.4rem, 2.4vw, 2.25rem); font-weight: 600; line-height: 1.12; letter-spacing: -.035em; margin-top: 1.3rem; }
 .hero-summary { padding-bottom: .14rem; }
@@ -120,7 +120,7 @@ dialog::backdrop { background: #223b31aa; }
   .container { width: calc(100% - 3rem); }
   .hero { gap: 1.8rem; }
 }
-@media (max-width: 715px) {
+@media (max-width: 765px) {
   .container { width: calc(100% - 2rem); }
   .header-inner { grid-template-columns: 1fr auto; gap: 0 .5rem; padding: .65rem 0 .52rem; }
   .header-inner nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: .55rem; padding-top: .46rem; }
@@ -135,7 +135,7 @@ dialog::backdrop { background: #223b31aa; }
   .demo-note { align-items: flex-start; flex-wrap: wrap; gap: .43rem; }
   .video-labels { inset: .33rem 0 auto; }
   .video-labels span { margin-left: .29rem; padding: .11rem .29rem; font-size: .75rem; }
-  .section-heading, .result-grid, .citation-grid { grid-template-columns: 1fr; gap: .85rem; }
+  .section-heading, .result-grid, .citation-grid { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
   .section-heading { margin-bottom: 1.22rem; }
   .method-notes { grid-template-columns: 1fr; gap: .85rem; }
   .figure-trigger img { padding-top: 1.45rem; }
@@ -143,6 +143,9 @@ dialog::backdrop { background: #223b31aa; }
   .benchmark-stats dd { font-size: .8rem; }
 }
 @media (max-width: 360px) {
+  .hero h1 { font-size: 2.45rem; }
+  .result-card { padding-inline: .65rem; }
+  th, td { padding-inline: .27rem; }
   .benchmark-stats { grid-template-columns: repeat(2, 1fr); }
   .benchmark-stats > div:nth-child(3) { border-left: 0; }
   .benchmark-stats > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
