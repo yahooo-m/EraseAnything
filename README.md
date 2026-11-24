@@ -11,9 +11,9 @@
 <sup>4</sup> Peng Cheng Laboratory · <sup>5</sup> University of California, Merced · <sup>6</sup> Google</p>
 
 <p>
-  <a href="#project-page-preview"><img alt="Project page preview guide" src="https://img.shields.io/badge/Project_page-Preview-34766a"></a>
-  <a href="assets/film/promo.mp4"><img alt="Promotional trailer" src="https://img.shields.io/badge/Trailer-1m14s-2f756a"></a>
-  <a href="assets/film/research-film.mp4"><img alt="Narrated research film" src="https://img.shields.io/badge/Research_film-Video-476893"></a>
+  <a href="https://yahooo-m.github.io/EraseAnything/"><img alt="EraseAnything project page" src="https://img.shields.io/badge/Project_page-Visit-34766a"></a>
+  <a href="https://yahooo-m.github.io/EraseAnything/assets/film/promo.mp4"><img alt="Promotional trailer" src="https://img.shields.io/badge/Trailer-1m14s-2f756a"></a>
+  <a href="https://yahooo-m.github.io/EraseAnything/assets/film/research-film.mp4"><img alt="Narrated research film" src="https://img.shields.io/badge/Research_film-Video-476893"></a>
   <a href="assets/results.csv"><img alt="Benchmark results in CSV" src="https://img.shields.io/badge/Results-CSV-725a91"></a>
   <a href="#release-status"><img alt="Research code pending release" src="https://img.shields.io/badge/Code-Pending_release-5c636c"></a>
 </p>
