@@ -22,9 +22,42 @@
       "video_time_base": "1/12800",
       "first_pts_seconds": 0.0,
       "last_pts_seconds": 2.2,
-      "layout": "Synchronized source on the left and recorded model output on the right. Both use the full frame scaled to 640 by 360.",
-      "sha256_video": "6c5086a817a9cc6eacdff0ac56273624b569b810a32f3b1d82ba6ff8d001dc34",
-      "sha256_poster": "4c8280fa3aa9cf63178948c8c3512c52ef62b99b1f4e7a20bea6a2f8a6693566"
+      "layout": "Synchronized source on the left and recorded model output on the right, both shown in full. Native, balanced and data-saver renditions share the same frames.",
+      "sha256_video": "2ce927e557176d580b3f5b1c753296830d0b5e82ad7d0ad4f5f170a17958ad4c",
+      "sha256_poster": "b792afa98ea930c74436524687a730fbd5638252e6f571e401bd7c83ace6504e",
+      "renditions": {
+        "native": {
+          "video": "poolside-dialogue-hd.mp4",
+          "pixels_per_panel": [
+            1280,
+            720
+          ],
+          "bytes": 1558636,
+          "sha256": "39733280b084f65d974e58bd4ffb32d1e266492669f7cdacae47bdb864f4f6ac"
+        },
+        "balanced": {
+          "video": "poolside-dialogue.mp4",
+          "pixels_per_panel": [
+            768,
+            432
+          ],
+          "bytes": 443692,
+          "sha256": "2ce927e557176d580b3f5b1c753296830d0b5e82ad7d0ad4f5f170a17958ad4c"
+        },
+        "data_saver": {
+          "video": "poolside-dialogue-lite.mp4",
+          "pixels_per_panel": [
+            512,
+            288
+          ],
+          "bytes": 71349,
+          "sha256": "93a8199034e4b6988d2cf2d8599df2de6fb590441d7990f079a67fabb90ad523",
+          "poster": "poolside-dialogue-lite.webp",
+          "poster_sha256": "02f495a19d2857ec8452b4e2b2ed86133e62736a677a722371309ed81b23ab52"
+        }
+      },
+      "source_file_sha256": "4e5efb392cf4ff9cc2e7b311db26d00a05ca43fb828e2447c1a4c8e91edc7b19",
+      "prediction_file_sha256": "01a26fb395967e9b06d4dabdbe131f3d94264c4d00aab40aafc58e56f3004a36"
     }
   ]
 }

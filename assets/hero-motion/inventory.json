@@ -3,8 +3,8 @@
   "poster": "poster.webp",
   "poster_film_frame": 0,
   "resolution": [
-    768,
-    432
+    960,
+    540
   ],
   "fps": 25,
   "frames": 324,
@@ -52,11 +52,11 @@
         216
       ],
       "pair": "assets/headliners/group-huddle.mp4",
-      "pair_sha256": "da06cd394b7ed2fb06f66c07b7f719234a24dac2c5993d393a08edbd3975e03e",
+      "pair_sha256": "6ab1e304dd1750f38ba0ad931e153f54f8cc332efa47d2a03b9b57637b8730eb",
       "first_pair_frame": 28,
       "source_fps": 25,
       "fps_conversion": "FFmpeg fps=25 applied once to the two-panel pair after trim.",
-      "render_source_pair_sha256": "f939bc302bb19c94ed45753405c4390e268eb8d5d26d225a32c9831132492328",
+      "render_source_pair_sha256": "5afe6fdc86148ec06214dc6a3431e4bf9a8f70e62a34551dfe63b3f8b24d879e",
       "program_frames": [
         198,
         306
@@ -77,6 +77,12 @@
       "first_archive_frame": 37
     }
   ],
-  "video_sha256": "de0385f1790befa53baf80b38a912ecf722fe399a8aacbc5cf83f7cbc6f87757",
-  "poster_sha256": "66402a01444a4c2f90b37ba03311a9d8e5f3760dec49b56fa934967b288b960b"
+  "video_sha256": "c1cfe2a815c41bc92b75feaf985e672531875217929be98315a0c06bbf0bdd86",
+  "poster_sha256": "acb72ace9eccb661a823c0a4a50eb3abecbe25222ec9fa7ff095156db4b0cc3c",
+  "lite_video": "sequence-lite.mp4",
+  "lite_resolution": [
+    576,
+    324
+  ],
+  "lite_sha256": "554be30845480ac64ee1cb42bf9964a12498914c178deb483f66784bf6ba8309"
 }

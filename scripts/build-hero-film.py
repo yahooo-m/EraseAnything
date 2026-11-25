@@ -15,7 +15,7 @@ from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'assets/hero-motion'
-W, H, FPS = 768, 432, 25
+W, H, FPS = 960, 540, 25
 LENGTH, WIPE_START, WIPE_END = 108, 32, 71
 SCENES = [
     ('sunset-football', 'featured-results', 8),
@@ -80,20 +80,29 @@ def main():
     if not args.football_mask.exists():
         parser.error('Supply the recorded football mask with --football-mask.')
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    video, poster = OUTPUT / 'sequence.mp4', OUTPUT / 'poster.webp'
+    video, lite, poster = OUTPUT / 'sequence.mp4', OUTPUT / 'sequence-lite.mp4', OUTPUT / 'poster.webp'
     cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
            '-s', f'{W}x{H}', '-r', str(FPS), '-i', 'pipe:0', '-an',
-           '-vf', 'scale=out_color_matrix=bt709', '-c:v', 'libx264', '-preset', 'slow',
-           '-crf', '24', '-maxrate', '700k', '-bufsize', '420k', '-g', '50',
-           '-pix_fmt', 'yuv420p', '-colorspace', 'bt709',
-           '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart',
-           '-force_key_frames', '0,4.32,8.64', str(video)]
+           '-filter_complex_threads', '2', '-filter_complex',
+           '[0:v]split=2[a][b];[a]scale=out_color_matrix=bt709[full];'
+           '[b]scale=576:324:flags=lanczos:out_color_matrix=bt709[small]']
+    for label, path, quality, peak, buffer in [
+            ('full', video, '20', '1580k', '560k'),
+            ('small', lite, '24', '320k', '150k')]:
+        cmd += ['-map', f'[{label}]', '-an', '-c:v', 'libx264', '-threads', '3',
+                '-preset', 'slow', '-crf', quality, '-maxrate', peak, '-bufsize', buffer,
+                '-g', '25', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709',
+                '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart',
+                '-force_key_frames', '0,4.32,8.64', str(path)]
     items = []
     with subprocess.Popen(cmd, stdin=subprocess.PIPE) as encoder:
         for scene_index, (name, directory, start) in enumerate(SCENES):
             parent = ROOT / 'assets' / directory
             path = parent / f'{name}.mp4'
             master = args.source_assets / directory / path.name
+            native = master.with_name(f'{name}-hd.mp4')
+            if native.is_file():
+                master = native
             record = next(c for c in json.loads((parent / 'inventory.json').read_text())['clips'] if c['id'] == name)
             with ExitStack() as stack:
                 pair = stack.enter_context(decode(master, start, LENGTH))
@@ -127,13 +136,14 @@ def main():
         if encoder.wait():
             raise RuntimeError('FFmpeg failed to encode the hero film.')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(video), '-frames:v', '1',
-                    '-c:v', 'libwebp', '-quality', '80', str(poster)], check=True)
+                    '-c:v', 'libwebp', '-quality', '83', str(poster)], check=True)
     manifest = {'video': video.name, 'poster': poster.name, 'poster_film_frame': 0,
                 'resolution': [W, H], 'fps': FPS, 'frames': LENGTH * len(SCENES),
                 'duration_seconds': LENGTH * len(SCENES) / FPS,
                 'frame_ranges': 'Zero-based, end-exclusive.',
                 'local_phase_frames': {'original': [0, WIPE_START], 'right_to_left_wipe': [WIPE_START, WIPE_END], 'result': [WIPE_END, LENGTH]},
-                'clips': items, 'video_sha256': sha(video), 'poster_sha256': sha(poster)}
+                'clips': items, 'video_sha256': sha(video), 'poster_sha256': sha(poster),
+                'lite_video': lite.name, 'lite_resolution': [576, 324], 'lite_sha256': sha(lite)}
     (OUTPUT / 'inventory.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
 
 

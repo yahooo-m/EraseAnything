@@ -2,7 +2,7 @@
   "source": "Tencent Video, Natural High Season 4, episode 1 preview",
   "source_url": "https://www.youtube.com/watch?v=P0njSUp1WGs",
   "source_frame_indexing": "Zero-based; end frame and end time are exclusive.",
-  "layout": "Synchronized uncut source at left and direct model output at right. Each panel displays its complete original field of view at 640 × 360 and 25 fps.",
+  "layout": "Synchronized uncut source on the left and recorded model output on the right at 25 fps. Each rendition shows the complete field of view and uses the same frame indices.",
   "instruction": "Erase all superimposed broadcast graphics throughout the video, including dialogue subtitles, speaker labels, pop-up captions, and the corner program logo. Reconstruct the scene behind these overlays. Preserve the people, their clothing, the physical set, and text actually printed on objects or signs in the scene.",
   "model": "EraseAnything",
   "task": "overlay",
@@ -40,7 +40,39 @@
       "poster_program_frame": 7073,
       "source_file_sha256": "13a09dbb6a7fc9f3c1725374e9a774b47663a4a0e4a601ed15b18e24d78691ff",
       "prediction_file_sha256": "84dc4f02a25bdc12592055ce8d4ff09c34291dbb77406dcfdcb403487dff5116",
-      "video_sha256": "c8d7c7f716042e1a5356c1287a24e7826ec05256979e861b4ed9474477bd4d85"
+      "video_sha256": "fd72aa5cc1a77e8fffb4299fbb7aabd39cee4fbf82357cdaf6dfefb3954f2e16",
+      "renditions": {
+        "native": {
+          "video": "forest-sign-hd.mp4",
+          "pixels_per_panel": [
+            1024,
+            576
+          ],
+          "bytes": 1992775,
+          "sha256": "be7099c5deb746e7f00bc0c1dbbdc1301e3e14a072ff1713a3df782b45711aed"
+        },
+        "balanced": {
+          "video": "forest-sign.mp4",
+          "pixels_per_panel": [
+            768,
+            432
+          ],
+          "bytes": 584153,
+          "sha256": "fd72aa5cc1a77e8fffb4299fbb7aabd39cee4fbf82357cdaf6dfefb3954f2e16"
+        },
+        "data_saver": {
+          "video": "forest-sign-lite.mp4",
+          "pixels_per_panel": [
+            512,
+            288
+          ],
+          "bytes": 140260,
+          "sha256": "613c1514047316eac5a30158771df69fed75289ce73817963f8e1d4c1b44291d",
+          "poster": "forest-sign-lite.webp",
+          "poster_sha256": "b879b0fbd9951038efae3b16d62c5313488404eb3271592d2300463318354856"
+        }
+      },
+      "sha256_poster": "150b31948e3efad53bc6e81cb65d94aaddd59e819d1d8a0dd89907dfc1c459d9"
     },
     {
       "id": "backstage-dialogue",
@@ -68,7 +100,39 @@
       "poster_program_frame": 3088,
       "source_file_sha256": "ef9f3a786c226f64eb606147d14b2c76e433a88e09c37a2459cd91c353ba1fea",
       "prediction_file_sha256": "e5c45c0ce6b34e923b4763527603b0464eeb0aa6869680059980bb6150837ded",
-      "video_sha256": "46926c7d8b8a82229da501c8ca8e0f2b8cedc32a414cd3f2b38603f56e970d40"
+      "video_sha256": "e9dadaee84ba50a201a1b469c649fd99d86e762a056295b6a04818509ddcaa51",
+      "renditions": {
+        "native": {
+          "video": "backstage-dialogue-hd.mp4",
+          "pixels_per_panel": [
+            1024,
+            576
+          ],
+          "bytes": 2077307,
+          "sha256": "dfc4567dc80563eb96b9c50850610150b2ea081707ce246818d2935ed222362a"
+        },
+        "balanced": {
+          "video": "backstage-dialogue.mp4",
+          "pixels_per_panel": [
+            768,
+            432
+          ],
+          "bytes": 749509,
+          "sha256": "e9dadaee84ba50a201a1b469c649fd99d86e762a056295b6a04818509ddcaa51"
+        },
+        "data_saver": {
+          "video": "backstage-dialogue-lite.mp4",
+          "pixels_per_panel": [
+            512,
+            288
+          ],
+          "bytes": 102390,
+          "sha256": "28bf0f3debdd47e5321b73a645be2af5710f7e1e66cf83fed07f74694c78d7e8",
+          "poster": "backstage-dialogue-lite.webp",
+          "poster_sha256": "fb26d959fa967d31877850ef28b0e7e8b75f19c3e1cfdabab77d79e6e820621f"
+        }
+      },
+      "sha256_poster": "6e4dfdf968c72caef6c11e7df119459165b65b6836ecfc2aecf28cb38378e992"
     },
     {
       "id": "night-conversation",
@@ -96,7 +160,39 @@
       "poster_program_frame": 7148,
       "source_file_sha256": "2ccf474685b54604d6fcc2bd46cfa90333118b3f54a9d4c591cb155c94683306",
       "prediction_file_sha256": "023004172d8a78f12346b760dfc493db415e2077117fad3fe69c65a41fccdb30",
-      "video_sha256": "f947ce4297c380caa9c1c2c5a70c3758e450f1bb5fb403fc503bc9df59abb054"
+      "video_sha256": "04d7778a8126137985bd6153c532b71d73cab738403087571003bb9e057d6894",
+      "renditions": {
+        "native": {
+          "video": "night-conversation-hd.mp4",
+          "pixels_per_panel": [
+            1024,
+            576
+          ],
+          "bytes": 913220,
+          "sha256": "3ed38182793fe79cc034aebf800b007491d39d152ab9aa688c471cdbeecd41e7"
+        },
+        "balanced": {
+          "video": "night-conversation.mp4",
+          "pixels_per_panel": [
+            768,
+            432
+          ],
+          "bytes": 300381,
+          "sha256": "04d7778a8126137985bd6153c532b71d73cab738403087571003bb9e057d6894"
+        },
+        "data_saver": {
+          "video": "night-conversation-lite.mp4",
+          "pixels_per_panel": [
+            512,
+            288
+          ],
+          "bytes": 47974,
+          "sha256": "238e7156daa657f4612298fd41d5c6fac00e7a8336c3343d386c333068fc81f4",
+          "poster": "night-conversation-lite.webp",
+          "poster_sha256": "9d1bdf25fd72b2c5a7177cfa88c662d8f8c63c1ed01de7f7d63040be14631026"
+        }
+      },
+      "sha256_poster": "5e8d9d5fca6c88eadb7b6b47b613ae5060dd8e48d726c7ca4e0838738cd9cb1d"
     },
     {
       "id": "group-huddle",
@@ -124,7 +220,39 @@
       "poster_program_frame": 238,
       "source_file_sha256": "4af916d49e3e6dbe21c0d76a9bd847f322093e1fdcbe498f4e463717e4e399be",
       "prediction_file_sha256": "09baeeea16f544d6ab73a496a65ec506bc97c11d4c306edabe72e011bdbaf827",
-      "video_sha256": "da06cd394b7ed2fb06f66c07b7f719234a24dac2c5993d393a08edbd3975e03e"
+      "video_sha256": "6ab1e304dd1750f38ba0ad931e153f54f8cc332efa47d2a03b9b57637b8730eb",
+      "renditions": {
+        "native": {
+          "video": "group-huddle-hd.mp4",
+          "pixels_per_panel": [
+            1024,
+            576
+          ],
+          "bytes": 3592041,
+          "sha256": "f2c6a9bd327f3fa279f720f7e98a00e5162aa119e1559926692c4f57822c5271"
+        },
+        "balanced": {
+          "video": "group-huddle.mp4",
+          "pixels_per_panel": [
+            768,
+            432
+          ],
+          "bytes": 1066952,
+          "sha256": "6ab1e304dd1750f38ba0ad931e153f54f8cc332efa47d2a03b9b57637b8730eb"
+        },
+        "data_saver": {
+          "video": "group-huddle-lite.mp4",
+          "pixels_per_panel": [
+            512,
+            288
+          ],
+          "bytes": 151827,
+          "sha256": "9f5f43e1b83d9fb228c7a0ab389f0477a026180757e76db431172a0dff8147f0",
+          "poster": "group-huddle-lite.webp",
+          "poster_sha256": "875619a1d01774f7b24775f5d7b90fad66b408203e4bb5aa4da38c6f24626928"
+        }
+      },
+      "sha256_poster": "13b9c31c84f0d094c38f7081cd75306c7e5a02dd6619a05fe2038b3698c0b5fa"
     }
   ]
 }
