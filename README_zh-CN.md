@@ -114,13 +114,6 @@ Edit PSNR 衡量覆盖区域内的恢复质量，Keep MAE 衡量覆盖区域外�
 
 <img src="assets/figures/method.webp" width="900" alt="EraseAnything 方法图，包括条件编码、非对称注意力与四步欧拉更新。">
 
-## 预览项目页
-
-克隆仓库后，直接打开 `index.html` 即可播放对比视频、浏览交互式评测表。也可以在仓库根目录运行下列命令，然后打开 `http://localhost:8080`。
-
-```sh
-python3 -m http.server 8080
-```
 
 ## 引用
 
