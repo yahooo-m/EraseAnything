@@ -114,13 +114,6 @@ The reconstruction stream reads the source video and selection through asymmetri
 
 <img src="assets/figures/method.webp" width="900" alt="EraseAnything architecture with condition encoding, asymmetric attention and four Euler updates.">
 
-## Project page preview
-
-Open `index.html` in the cloned repository to play the comparisons and explore the benchmark tables. To serve the page locally, run the following command from the repository root, then open `http://localhost:8080`.
-
-```sh
-python3 -m http.server 8080
-```
 
 ## Citation
 
