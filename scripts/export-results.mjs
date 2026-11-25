@@ -21,7 +21,9 @@ for (const [group, datasets] of groups) {
         const value = row.values[i];
         const digits = metric.exportDigits ?? metric.digits;
         const score = value === null ? '' : value.toLocaleString('en-US', {
-          minimumFractionDigits: digits, maximumFractionDigits: digits, useGrouping: false
+          minimumFractionDigits: digits,
+          maximumFractionDigits: metric.exportMaxDigits ?? digits,
+          useGrouping: false
         });
         rows.push([group, dataset.title, row.name, row.group || '', metric.label, metric.unit, metric.better, score]);
       });
