@@ -69,6 +69,16 @@
       ],
       "first_frame_zero_based": 234,
       "catalog": "film_20261123_v8/public/media/local-broadcast-provenance.json"
+    },
+    "hd_pair": {
+      "video": "harbor-hd.mp4",
+      "poster": "harbor-hd.webp",
+      "panel_resolution": [
+        1280,
+        720
+      ],
+      "video_sha256": "de414b6e0c77a7c94b70f48536ee4326349cbd891c4c20ccf0a87f481ba74dd6",
+      "poster_sha256": "608ab269128c9b56814904d1ab8aaab7af01124f27a7c5b36c57545c08d447d3"
     }
   },
   {
@@ -133,6 +143,32 @@
       "comparison_panel_crop": null,
       "first_frame_zero_based": 0,
       "catalog": "film_20261123_v8/public/media/application/pair-provenance.json"
+    }
+  },
+  {
+    "id": "boat",
+    "title": "A boat on the lake",
+    "category": "Object removal",
+    "pair": {
+      "video": "boat-hd.mp4",
+      "poster": "boat-hd.webp",
+      "panel_resolution": [
+        1280,
+        720
+      ],
+      "video_sha256": "a77dc7579625098876d47d13b95ed34f4d09744828c1f7f56f122d32bfb58ae5",
+      "poster_sha256": "2ff69741abe2cae0ad01f1816facaef5e275a714f5b254bd827bace1263751eb",
+      "frame_count": 108,
+      "fps": "24",
+      "poster_frame_zero_based": 54,
+      "layout": "input left, edited output right"
+    },
+    "provenance": {
+      "input": "promo/public/media/object-boat-source.mp4",
+      "prediction": "promo/public/media/object-boat-result.mp4",
+      "catalog": "promo/public/media/object-boat-manifest.json",
+      "first_frame": 18,
+      "end_frame_exclusive": 126
     }
   }
 ]

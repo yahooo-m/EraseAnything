@@ -73,8 +73,32 @@
     }
   ],
   "additional_paired_videos": {
-    "object": "../collection/chess.mp4",
-    "mixed": "../collection/japanese.mp4"
+    "object": "../collection/chess-hd.mp4",
+    "mixed": "../collection/japanese-hd.mp4"
   },
-  "additional_provenance": "../collection/inventory.json"
+  "additional_provenance": "../collection/inventory.json",
+  "sharp_interactive_stills": [
+    {
+      "task": "logo",
+      "case_id": "dev_zh_drama_ab12aafb_logo",
+      "paired_still": "logo-hd.webp",
+      "panel_resolution": [
+        1280,
+        720
+      ],
+      "matched_frame_source": "ccfa-workfiles/figures/capability-teaser/assets/overlay",
+      "sha256": "89db4abef654ebb7adf86f68c9e5911f847060ce695d92651f117d2bc503f946"
+    },
+    {
+      "task": "watermark",
+      "case_id": "dev_video_16_watermark",
+      "paired_still": "watermark-hd.webp",
+      "panel_resolution": [
+        1280,
+        720
+      ],
+      "matched_frame_source": "ccfa-workfiles/figures/capability-teaser/assets/overlay",
+      "sha256": "cb2bfd1eafbf2cf0e5429f0be2dc63c72c7926cf07cdb724c15d5b33320d11b8"
+    }
+  ]
 }

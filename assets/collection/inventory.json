@@ -79,7 +79,17 @@
       "duration_seconds": 5.64,
       "input": "promo/public/media/object-chess-source.mp4",
       "prediction": "promo/public/media/object-chess-result.mp4",
-      "catalog": "promo/work/media_manifest.json"
+      "catalog": "promo/work/media_manifest.json",
+      "hd_pair": {
+        "video": "chess-hd.mp4",
+        "poster": "chess-hd.webp",
+        "panel_resolution": [
+          1280,
+          720
+        ],
+        "video_sha256": "acc434e857113568a75bdfe33af90825bd704f3adaacf7ebc8a82a559e9714a5",
+        "poster_sha256": "90d624ba5e253398242dfd6597c2bdfa1f97c8eacc6665691ac0ced3ef7caa63"
+      }
     },
     {
       "id": "japanese",
@@ -95,7 +105,17 @@
       "duration_seconds": 3.3033,
       "input": "film_20261123_v8/public/media/application/japanese-source.mp4",
       "prediction": "film_20261123_v8/public/media/application/japanese-result.mp4",
-      "catalog": "film_20261123_v8/public/media/application/pair-provenance.json"
+      "catalog": "film_20261123_v8/public/media/application/pair-provenance.json",
+      "hd_pair": {
+        "video": "japanese-hd.mp4",
+        "poster": "japanese-hd.webp",
+        "panel_resolution": [
+          1280,
+          720
+        ],
+        "video_sha256": "043d111484cb12244654911fff08182eed83f940a9ed5ccdf062113b5f081ff8",
+        "poster_sha256": "276fccca2dc0e0d30b885a114d485a2f25b6e97ac2acbf2d5de1ce935c974d1a"
+      }
     }
   ]
 }

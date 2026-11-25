@@ -27,7 +27,7 @@
 An object mask can miss a reflection. An instruction to erase subtitles gives no pixel locations. **EraseAnything** uses either cue to select a target and learns from paired clean videos which pixels need to change. One model removes objects and screen overlays in four generation steps.
 
 <p align="center">
-  <a href="assets/hero-motion/sequence.mp4"><img src="assets/readme/teaser.gif" width="800" alt="Matched clips of a football player at sunset and broadcast text over a circle of faces. Original on the left, EraseAnything on the right."></a>
+  <a href="assets/hero-motion/sequence.mp4"><img src="assets/headliners/group-huddle.webp" width="800" alt="Broadcast graphics over a circle of faces. Original on the left, EraseAnything on the right."></a>
 </p>
 
 ## Highlights

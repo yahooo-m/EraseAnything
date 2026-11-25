@@ -3,12 +3,12 @@
   "poster": "poster.webp",
   "poster_film_frame": 0,
   "resolution": [
-    960,
-    540
+    1024,
+    576
   ],
   "fps": 25,
-  "frames": 324,
-  "duration_seconds": 12.96,
+  "frames": 192,
+  "duration_seconds": 7.68,
   "frame_ranges": "Zero-based, end-exclusive.",
   "local_phase_frames": {
     "original": [
@@ -21,68 +21,40 @@
     ],
     "result": [
       71,
-      108
+      96
     ]
   },
   "clips": [
     {
-      "id": "sunset-football",
-      "film_frames": [
-        0,
-        108
-      ],
-      "pair": "assets/featured-results/sunset-football.mp4",
-      "pair_sha256": "af0e06992795934032f9c67a2fa0df91eed412da0a981115b8e05efe28aa9e0e",
-      "first_pair_frame": 8,
-      "source_fps": "25/1",
-      "fps_conversion": "FFmpeg fps=25 applied once to the two-panel pair after trim.",
-      "render_source_pair_sha256": "e6016c37eda847c0601dfb1ce13a7b3e52ac5d3792cc874e9c06068ab04a2315",
-      "archive_frames": [
-        8,
-        116
-      ],
-      "mask_file": "sam-football-mask.mp4",
-      "mask_sha256": "edf78b3611bfe31a02d7b119d7ab4add8e8a7153808001e401a4e676f12dafcb",
-      "mask_display": "Mint tint and contour on the source side of the frame, derived from the recorded binary selection."
-    },
-    {
       "id": "group-huddle",
       "film_frames": [
-        108,
-        216
+        0,
+        96
       ],
-      "pair": "assets/headliners/group-huddle.mp4",
-      "pair_sha256": "6ab1e304dd1750f38ba0ad931e153f54f8cc332efa47d2a03b9b57637b8730eb",
+      "pair": "assets/headliners/group-huddle-hd.mp4",
+      "pair_sha256": "f2c6a9bd327f3fa279f720f7e98a00e5162aa119e1559926692c4f57822c5271",
       "first_pair_frame": 28,
       "source_fps": 25,
       "fps_conversion": "FFmpeg fps=25 applied once to the two-panel pair after trim.",
-      "render_source_pair_sha256": "5afe6fdc86148ec06214dc6a3431e4bf9a8f70e62a34551dfe63b3f8b24d879e",
       "program_frames": [
         198,
-        306
+        294
       ]
     },
     {
-      "id": "english-workbench",
+      "id": "plaza-walker",
       "film_frames": [
-        216,
-        324
+        96,
+        192
       ],
-      "pair": "assets/featured-results/english-workbench.mp4",
-      "pair_sha256": "d89d3f31a0a6661fb5542fe6d8dfb2e4b670c273e72ed3cde5802fdf966613e2",
+      "pair": "assets/featured-results/plaza-walker-hd.mp4",
+      "pair_sha256": "7cb86ab6fbbd9e29a20435b49c3a3d3dccd6ce28d471499d7d718cbd414d27d4",
       "first_pair_frame": 0,
-      "source_fps": "23017/768",
+      "source_fps": "30000/1001",
       "fps_conversion": "FFmpeg fps=25 applied once to the two-panel pair after trim.",
-      "render_source_pair_sha256": "a3e7020c75e021f5a209c8810e1236780bc81634e4b8c566e6ef632a87b6cbe3",
-      "first_archive_frame": 37
+      "first_archive_frame": 0
     }
   ],
-  "video_sha256": "c1cfe2a815c41bc92b75feaf985e672531875217929be98315a0c06bbf0bdd86",
-  "poster_sha256": "acb72ace9eccb661a823c0a4a50eb3abecbe25222ec9fa7ff095156db4b0cc3c",
-  "lite_video": "sequence-lite.mp4",
-  "lite_resolution": [
-    576,
-    324
-  ],
-  "lite_sha256": "554be30845480ac64ee1cb42bf9964a12498914c178deb483f66784bf6ba8309"
+  "video_sha256": "3c10aaa87b1bb6c24356934c36c4d8529e8c52925743fb437df0b90a063c38b2",
+  "poster_sha256": "5166f463d6ecf6c6a2c577223901e1cfe65a1366909d9c9bea93e0450eae363e"
 }

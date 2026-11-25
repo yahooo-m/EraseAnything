@@ -27,7 +27,7 @@
 物体掩码可能漏掉镜中的倒影，一句“去掉字幕”也没有指出字幕的位置。**EraseAnything** 用掩码或指令选择目标，再从配对的干净视频中学习哪些像素需要改变。同一组模型权重通过四步生成完成物体与画面叠加元素的擦除。
 
 <p align="center">
-  <a href="assets/hero-motion/sequence.mp4"><img src="assets/readme/teaser.gif" width="800" alt="夕阳下的球员与多人围圈仰拍时的节目花字。左边为原视频，右边为同一时刻的擦除结果。"></a>
+  <a href="assets/hero-motion/sequence.mp4"><img src="assets/headliners/group-huddle.webp" width="800" alt="多人围圈仰拍场景。左边是原视频，右边是同一时刻的擦除结果。"></a>
 </p>
 
 ## 方法亮点

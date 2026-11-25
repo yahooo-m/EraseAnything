@@ -47,7 +47,17 @@
       ],
       "archive_catalog": "film_20261123_v8/public/media/wall-native-provenance.json",
       "video_sha256": "6d0734d722332c946f996e204e18e0af1d2e4b699b8e976b9b486acfd2431bc4",
-      "poster_sha256": "c9e63b22b069cb4a7cdb87c4ec86366b8598d261034d030dda8200085673ff6f"
+      "poster_sha256": "c9e63b22b069cb4a7cdb87c4ec86366b8598d261034d030dda8200085673ff6f",
+      "hd_pair": {
+        "video": "plaza-walker-hd.mp4",
+        "poster": "plaza-walker-hd.webp",
+        "panel_resolution": [
+          1280,
+          720
+        ],
+        "video_sha256": "7cb86ab6fbbd9e29a20435b49c3a3d3dccd6ce28d471499d7d718cbd414d27d4",
+        "poster_sha256": "691736c9e26f05c196f834f942b44519ee1366bff2571bb46414bc8f5ad0b81d"
+      }
     },
     {
       "id": "english-workbench",
@@ -71,7 +81,17 @@
       ],
       "archive_catalog": "film_20261123_v8/public/media/application/pair-provenance.json",
       "video_sha256": "d89d3f31a0a6661fb5542fe6d8dfb2e4b670c273e72ed3cde5802fdf966613e2",
-      "poster_sha256": "d59956bc0872fa4cbded0a9136cbb12cc0ee5c6cdec4ac241ae194ed4184d7f6"
+      "poster_sha256": "d59956bc0872fa4cbded0a9136cbb12cc0ee5c6cdec4ac241ae194ed4184d7f6",
+      "hd_pair": {
+        "video": "english-workbench-hd.mp4",
+        "poster": "english-workbench-hd.webp",
+        "panel_resolution": [
+          1280,
+          720
+        ],
+        "video_sha256": "519da3d50b30cb21cfc482c2e9acd411681355d1cbc70a8364692ca6f137ac67",
+        "poster_sha256": "a4725ed4de834d202a6bdb9847b46573b0eab22c16553e8517fbd594d88a6730"
+      }
     }
   ],
   "stage_still": {
