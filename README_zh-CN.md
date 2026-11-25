@@ -43,18 +43,18 @@
 
 ## 主要结果
 
-下表单位均为 dB。物体移除评估整帧 PSNR，混合覆盖层擦除评估编辑区域内的 PSNR。
+下表单位均为 dB。物体移除评估每段视频所有帧的整帧 PSNR，混合覆盖层擦除评估编辑区域内的 PSNR。
 
 | 评测 | 指标 | 基线方法 | EraseAnything |
 | --- | ---: | ---: | ---: |
-| ROSE | PSNR ↑ | EffectErase · 32.16 | **34.31** (↑2.15) |
-| VOR-Eval | PSNR ↑ | EffectErase · 23.75 | **25.39** (↑1.64) |
+| ROSE · 全序列 | PSNR ↑ | ROSE · 30.87 | **34.31**（↑3.44） |
+| VOR-Eval · 全序列 | PSNR ↑ | EffectErase · 22.73 | **25.64**（↑2.92） |
 | EraseKeep-Bench · 全部混合覆盖层 | Edit PSNR ↑ | ProPainter · 26.18 | **29.92** (↑3.74) |
 | EraseKeep-Bench · 短视频 | Edit PSNR ↑ | ProPainter · 26.52 | **30.32** (↑3.80) |
 | EraseKeep-Bench · 长视频 | Edit PSNR ↑ | ProPainter · 23.20 | **26.51** (↑3.31) |
 
 <details>
-<summary><strong>物体移除 · ROSE 与 VOR-Eval</strong></summary>
+<summary><strong>物体移除 · 前 81 帧对比</strong></summary>
 
 对比使用 ROSE 的 60 段和 VOR-Eval 的 43 段视频，各取前 81 帧，分辨率为 832 × 480。
 

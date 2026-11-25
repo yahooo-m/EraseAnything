@@ -19,8 +19,9 @@ for (const [group, datasets] of groups) {
     for (const row of dataset.rows) {
       dataset.metrics.forEach((metric, i) => {
         const value = row.values[i];
+        const digits = metric.exportDigits ?? metric.digits;
         const score = value === null ? '' : value.toLocaleString('en-US', {
-          minimumFractionDigits: metric.digits, maximumFractionDigits: metric.digits, useGrouping: false
+          minimumFractionDigits: digits, maximumFractionDigits: digits, useGrouping: false
         });
         rows.push([group, dataset.title, row.name, row.group || '', metric.label, metric.unit, metric.better, score]);
       });

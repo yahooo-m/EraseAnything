@@ -43,18 +43,18 @@ An object mask can miss a reflection. An instruction to erase subtitles gives no
 
 ## Performance at a glance
 
-All scores in this table are in dB. Object removal uses full-frame PSNR. Mixed-overlay removal uses PSNR inside the edit region.
+All scores in this table are in dB. Object removal uses full-frame PSNR over every frame in each sequence. Mixed-overlay removal uses PSNR inside the edit region.
 
 | Evaluation | Metric | Baseline | EraseAnything |
 | --- | ---: | ---: | ---: |
-| ROSE | PSNR ↑ | EffectErase · 32.16 | **34.31** (↑2.15) |
-| VOR-Eval | PSNR ↑ | EffectErase · 23.75 | **25.39** (↑1.64) |
+| ROSE · full sequences | PSNR ↑ | ROSE · 30.87 | **34.31** (↑3.44) |
+| VOR-Eval · full sequences | PSNR ↑ | EffectErase · 22.73 | **25.64** (↑2.92) |
 | EraseKeep-Bench · all mixed | Edit PSNR ↑ | ProPainter · 26.18 | **29.92** (↑3.74) |
 | EraseKeep-Bench · short | Edit PSNR ↑ | ProPainter · 26.52 | **30.32** (↑3.80) |
 | EraseKeep-Bench · long | Edit PSNR ↑ | ProPainter · 23.20 | **26.51** (↑3.31) |
 
 <details>
-<summary><strong>Object removal · ROSE and VOR-Eval</strong></summary>
+<summary><strong>Object removal · 81-frame comparison</strong></summary>
 
 The comparison covers the first 81 frames of 60 ROSE and 43 VOR-Eval clips at 832 × 480.
 
