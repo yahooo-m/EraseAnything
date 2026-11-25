@@ -9,7 +9,7 @@ BUNDLES = {
     "styles/project.css": [
         "styles", "screening", "results", "qualitative-results", "theater",
         "nocturne", "motion", "method-motion", "gallery-motion", "results-tour",
-        "task-previews",
+        "task-previews", "light-theme",
     ],
     "scripts/opening.js": ["media-playback", "motion"],
     "scripts/explorer.js": [
