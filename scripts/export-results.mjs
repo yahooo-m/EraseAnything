@@ -19,7 +19,7 @@ for (const [group, datasets] of groups) {
     for (const row of dataset.rows) {
       dataset.metrics.forEach((metric, i) => {
         const value = row.values[i];
-        const digits = metric.exportDigits ?? metric.digits;
+        const digits = row.exportDigits?.[metric.key] ?? metric.exportDigits ?? metric.digits;
         const score = value === null ? '' : value.toLocaleString('en-US', {
           minimumFractionDigits: digits,
           maximumFractionDigits: metric.exportMaxDigits ?? digits,
