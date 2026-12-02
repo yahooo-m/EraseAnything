@@ -43,32 +43,33 @@ An object mask can miss a reflection. An instruction to erase subtitles gives no
 
 ## Performance at a glance
 
-All scores in this table are in dB. Object removal uses full-frame PSNR over every frame in each sequence. Mixed-overlay removal uses PSNR inside the edit region.
+Object removal uses full-frame PSNR. Mixed-overlay removal uses PSNR within the edit region. Scores and gains are in dB.
 
 | Evaluation | Metric | Baseline | EraseAnything |
 | --- | ---: | ---: | ---: |
-| ROSE · full sequences | PSNR ↑ | ROSE · 30.87 | **34.31** (↑3.44) |
-| VOR-Eval · full sequences | PSNR ↑ | EffectErase · 22.73 | **25.64** (↑2.92) |
+| ROSE | PSNR ↑ | EffectErase · 32.16 | **34.31** (↑2.15) |
+| VOR-Eval | PSNR ↑ | EffectErase · 23.75 | **25.64** (↑1.89) |
 | EraseKeep-Bench · all mixed | Edit PSNR ↑ | ProPainter · 26.18 | **29.92** (↑3.74) |
 | EraseKeep-Bench · short | Edit PSNR ↑ | ProPainter · 26.52 | **30.32** (↑3.80) |
 | EraseKeep-Bench · long | Edit PSNR ↑ | ProPainter · 23.20 | **26.51** (↑3.31) |
 
 <details>
-<summary><strong>Object removal · 81-frame comparison</strong></summary>
+<summary><strong>Object removal · ROSE and VOR-Eval</strong></summary>
 
-The comparison covers the first 81 frames of 60 ROSE and 43 VOR-Eval clips at 832 × 480.
+Preprint Table 1 compares 60 ROSE and 43 VOR-Eval videos. Unmarked rows use full sequences. † and ‡ denote scores reported in EffectErase and SVOR, respectively.
 
-| Method | ROSE PSNR ↑ | ROSE FVD ↓ | VOR PSNR ↑ | VOR FVD ↓ |
+| Method | ROSE PSNR ↑ | ROSE FVD ↓ | VOR-Eval PSNR ↑ | VOR-Eval FVD ↓ |
 | --- | ---: | ---: | ---: | ---: |
-| VACE | 20.81 | 254.1 | 17.68 | 806.5 |
-| DiffuEraser | 26.50 | 167.5 | 21.95 | 559.5 |
-| MiniMax-Remover | 26.77 | 137.8 | 21.96 | 539.4 |
-| OmniPaint | 27.57 | 809.6 | 21.51 | 1439.9 |
-| ProPainter | 27.20 | 171.0 | 21.98 | 589.0 |
-| ObjectClear | 29.54 | 742.8 | 22.58 | 1391.9 |
-| ROSE | 31.12 | 72.2 | 22.97 | 383.1 |
-| EffectErase | 32.16 | **55.6** | 23.75 | 342.9 |
-| EraseAnything | **34.31** | 60.0 | **25.39** | **323.4** |
+| VACE (1.3B) | 20.79 | 246.62 | 17.76 | 712.58 |
+| MiniMax-Remover | 26.92 | 143.98 | 21.50 | 470.18 |
+| ProPainter† | 27.20 | 171.02 | 21.98 | 589.01 |
+| OmniPaint† | 27.57 | 809.65 | 21.51 | 1439.87 |
+| DiffuEraser | 27.60 | 166.50 | 21.70 | 499.86 |
+| ObjectClear† | 29.54 | 742.83 | 22.58 | 1391.86 |
+| ROSE† | 31.12 | 72.18 | 22.97 | 383.08 |
+| SVOR‡ | 31.47 | — | — | — |
+| EffectErase† | 32.16 | **55.58** | 23.75 | 342.87 |
+| EraseAnything | **34.31** | 94.04 | **25.64** | **272.75** |
 
 </details>
 
@@ -92,7 +93,7 @@ Edit PSNR measures recovery under the overlay. Keep MAE measures background erro
 <details>
 <summary><strong>Individual overlay tasks · Edit PSNR (dB) ↑</strong></summary>
 
-Each value is the mean over the source groups completed by that method, following the category table in the supplement.
+Each value is the mean over the source groups completed by that method, as reported in preprint Table 4.
 
 | Method | Subtitle | Logo | Watermark | Banner |
 | --- | ---: | ---: | ---: | ---: |

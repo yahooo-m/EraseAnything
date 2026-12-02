@@ -1,57 +1,12 @@
-// Object scores: preprint/main.tex and paper/main.tex, tab:local_reconstruction.
-// Source precision: ccfa-workfiles/manuscript/cvpr-paper/source/compact-results/before-remote-main.tex.
-// Speed: preprint/appendix.tex, tab:inference_throughput, and
-// results/inference_speed_20261124/reported_fps_latency.csv.
+// Preprint Table 1 (preprint-camera-ready/main.tex).
+// Regional MAE and throughput: preprint-camera-ready/experiment-results.tex.
 (() => {
   const qualityMetrics = [
     { key: 'psnr', label: 'PSNR', unit: 'dB', better: 'higher', digits: 2 },
-    { key: 'ssim', label: 'SSIM', unit: '×100', better: 'higher', digits: 1 },
-    { key: 'lpips', label: 'LPIPS', unit: '×100', better: 'lower', digits: 1 },
-    { key: 'fvd', label: 'FVD', unit: '', better: 'lower', digits: 1 }
+    { key: 'ssim', label: 'SSIM', unit: '×100', better: 'higher', digits: 2 },
+    { key: 'lpips', label: 'LPIPS', unit: '×100', better: 'lower', digits: 2 },
+    { key: 'fvd', label: 'FVD', unit: '', better: 'lower', digits: 2 }
   ];
-
-  const first81Frames = [
-    {
-      id: 'rose',
-      title: 'ROSE · first 81 frames',
-      description: '60 videos, first 81 frames at 832 × 480. EraseAnything leads on PSNR, SSIM and LPIPS. EffectErase has the lowest FVD.',
-      metrics: qualityMetrics,
-      rows: [
-        { name: 'VACE', values: [20.805, 69.4, 17.4, 254.117] },
-        { name: 'DiffuEraser', values: [26.502, 89.8, 12.8, 167.483] },
-        { name: 'MiniMax-Remover', values: [26.770, 90.5, 9.9, 137.840] },
-        { name: 'OmniPaint', values: [27.569, 91.0, 8.5, 809.645] },
-        { name: 'ProPainter', values: [27.200, 91.5, 9.5, 171.020] },
-        { name: 'ObjectClear', values: [29.535, 92.0, 7.6, 742.829] },
-        { name: 'ROSE', values: [31.122, 91.7, 7.7, 72.177] },
-        { name: 'EffectErase', values: [32.161, 94.8, 3.9, 55.578] },
-        { name: 'EraseAnything', ours: true, values: [34.312, 95.0, 3.7, 60.014] }
-      ]
-    },
-    {
-      id: 'vor',
-      title: 'VOR-Eval · first 81 frames',
-      description: '43 videos, first 81 frames at 832 × 480. EraseAnything leads on all four metrics, gaining 1.64 dB in PSNR over EffectErase.',
-      metrics: qualityMetrics,
-      rows: [
-        { name: 'VACE', values: [17.677, 59.1, 29.4, 806.476] },
-        { name: 'DiffuEraser', values: [21.946, 80.2, 21.4, 559.497] },
-        { name: 'MiniMax-Remover', values: [21.963, 80.2, 21.7, 539.427] },
-        { name: 'OmniPaint', values: [21.511, 78.1, 20.1, 1439.867] },
-        { name: 'ProPainter', values: [21.975, 80.0, 22.5, 589.012] },
-        { name: 'ObjectClear', values: [22.583, 78.7, 19.0, 1391.858] },
-        { name: 'ROSE', values: [22.966, 79.2, 20.3, 383.084] },
-        { name: 'EffectErase', values: [23.750, 80.6, 17.0, 342.871] },
-        { name: 'EraseAnything', ours: true, values: [25.390, 80.9, 16.5, 323.350] }
-      ]
-    }
-  ];
-
-  // Full-sequence and regional comparisons: preprint/experiment-results.tex.
-  const fullSequenceMetrics = qualityMetrics.map(metric => ({
-    ...metric, digits: 2, exportDigits: metric.key === 'psnr' ? 4 : 2,
-    exportMaxDigits: metric.key === 'fvd' ? 4 : undefined
-  }));
   const regionalMetrics = [
     { key: 'object-mae', label: 'Object MAE', unit: '×100', better: 'lower', digits: 2 },
     { key: 'outside-mae', label: 'Outside-change MAE', unit: '×100', better: 'lower', digits: 2 },
@@ -59,34 +14,41 @@
   ];
   window.objectEvidence = [
     {
-      id: 'rose-full', title: 'ROSE · full sequences',
-      description: 'All 5,400 frames of 60 videos at 832 × 480. EraseAnything leads on all four metrics and gains 3.44 dB in PSNR over ROSE.',
-      metrics: fullSequenceMetrics,
+      id: 'rose-full', title: 'ROSE',
+      description: 'Table 1 compares 60 ROSE videos and includes published scores from EffectErase and SVOR. EraseAnything leads on PSNR and SSIM, with a 2.15 dB PSNR gain over EffectErase.',
+      metrics: qualityMetrics,
       showPsnrGain: true,
       rows: [
-        { name: 'VACE (1.3B)', values: [20.79, 73.25, 16.42, 246.62], exportDigits: {psnr: 2} },
-        { name: 'MiniMax-Remover', values: [26.9220, 91.28, 10.28, 143.98] },
-        { name: 'EffectErase', values: [27.4380, 90.83, 10.38, 131.86] },
-        { name: 'DiffuEraser', values: [27.6028, 92.09, 9.33, 166.4983] },
-        { name: 'ROSE', values: [30.8749, 92.50, 7.07, 110.24] },
-        { name: 'EraseAnything', ours: true, values: [34.3148, 95.02, 5.53, 94.04] }
+        { name: 'VACE (1.3B)', values: [20.79, 73.25, 16.42, 246.62] },
+        { name: 'MiniMax', values: [26.92, 91.28, 10.28, 143.98] },
+        { name: 'ProPainter', values: [27.20, 91.50, 9.50, 171.02] },
+        { name: 'OmniPaint', values: [27.57, 91.00, 8.50, 809.65] },
+        { name: 'DiffuEraser', values: [27.60, 92.09, 9.33, 166.50] },
+        { name: 'ObjectClear', values: [29.54, 92.00, 7.60, 742.83] },
+        { name: 'ROSE', values: [31.12, 91.70, 7.70, 72.18] },
+        { name: 'SVOR', values: [31.47, 93.35, 4.51, null] },
+        { name: 'EffectErase', values: [32.16, 94.80, 3.90, 55.58] },
+        { name: 'EraseAnything', ours: true, values: [34.31, 95.02, 5.53, 94.04] }
       ]
     },
     {
-      id: 'vor-full', title: 'VOR-Eval · full sequences',
-      description: 'All 10,320 frames of 43 videos at 832 × 480. EraseAnything leads on all four metrics and gains 2.92 dB in PSNR over EffectErase.',
-      metrics: fullSequenceMetrics,
+      id: 'vor-full', title: 'VOR-Eval',
+      description: 'Table 1 compares 43 VOR-Eval videos and includes published scores from EffectErase. EraseAnything leads on PSNR, SSIM and FVD, with a 1.89 dB PSNR gain over EffectErase.',
+      metrics: qualityMetrics,
       showPsnrGain: true,
       rows: [
-        { name: 'VACE (1.3B)', values: [17.76, 58.10, 30.24, 712.58], exportDigits: {psnr: 2} },
-        { name: 'MiniMax-Remover', values: [21.5029, 77.45, 25.69, 470.18] },
-        { name: 'DiffuEraser', values: [21.7033, 78.85, 24.08, 499.8553] },
-        { name: 'ROSE', values: [22.6799, 77.23, 23.75, 488.31] },
-        { name: 'EffectErase', values: [22.7260, 75.62, 23.83, 352.49] },
-        { name: 'EraseAnything', ours: true, values: [25.6412, 80.78, 21.27, 272.75] }
+        { name: 'VACE (1.3B)', values: [17.76, 58.10, 30.24, 712.58] },
+        { name: 'MiniMax', values: [21.50, 77.45, 25.69, 470.18] },
+        { name: 'ProPainter', values: [21.98, 80.00, 22.50, 589.01] },
+        { name: 'OmniPaint', values: [21.51, 78.10, 20.10, 1439.87] },
+        { name: 'DiffuEraser', values: [21.70, 78.85, 24.08, 499.86] },
+        { name: 'ObjectClear', values: [22.58, 78.70, 19.00, 1391.86] },
+        { name: 'ROSE', values: [22.97, 79.20, 20.30, 383.08] },
+        { name: 'SVOR', values: [null, null, null, null] },
+        { name: 'EffectErase', values: [23.75, 80.60, 17.00, 342.87] },
+        { name: 'EraseAnything', ours: true, values: [25.64, 80.78, 21.27, 272.75] }
       ]
     },
-    ...first81Frames,
     {
       id: 'rose-regional', title: 'ROSE · regional MAE',
       description: '60 full videos scored at 1024 × 576. Outside-change MAE measures paired changes beyond the object mask.',

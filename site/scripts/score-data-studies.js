@@ -1,4 +1,4 @@
-// Source tables in preprint/main.tex and preprint/experiment-results.tex.
+// Preprint Tables 3 and 6–13 in preprint-camera-ready/{main,experiment-results}.tex.
 (() => {
   const metrics = {
     editPSNR: { key: "edit-psnr", label: "Edit PSNR", unit: "dB", better: "higher", digits: 2 },
@@ -10,6 +10,8 @@
     roseOut: { key: "rose-out-mae", label: "ROSE outside-change MAE", unit: "×100", better: "lower", digits: 2 },
     vorOut: { key: "vor-out-mae", label: "VOR-Eval outside-change MAE", unit: "×100", better: "lower", digits: 2 },
     time: { key: "seconds", label: "Time per clip", unit: "s", better: "lower", digits: 2 },
+    trainMemory: { key: "train-memory", label: "Training memory", unit: "GB", better: "lower", digits: 0 },
+    trainTime: { key: "train-seconds", label: "Training time per iteration", unit: "s", better: "lower", digits: 2 },
     gpuHours: { key: "gpu-hours", label: "Training cost", unit: "GPU-h", better: "lower", digits: 0 },
     fullPSNR: { key: "full-psnr", label: "Full PSNR", unit: "dB", better: "higher", digits: 2 },
     fullLPIPS: { key: "full-lpips", label: "Full LPIPS", unit: "×100", better: "lower", digits: 2 },
@@ -98,6 +100,17 @@
         { name: "Object only", values: [34.55, 25.58, null, null, 164] },
         { name: "Overlay only", values: [null, null, 30.61, 0.69, 152] },
         { name: "Joint training", ours: true, values: [34.31, 25.39, 30.20, 0.73, 286] },
+      ],
+    },
+    {
+      id: "study-cost",
+      title: "Training and inference cost",
+      description: "Each configuration processes a 41-frame, 1024 × 576 clip at the same batch size, precision, and sharding settings.",
+      metrics: [metrics.trainMemory, metrics.trainTime, metrics.time],
+      rows: [
+        { name: "Flow matching, additive", values: [44, 3.20, 8.90] },
+        { name: "Full rollout, additive", values: [61, 9.40, 8.90] },
+        { name: "Full rollout, asymmetric streams", ours: true, values: [65, 10.10, 9.40] },
       ],
     },
   ];

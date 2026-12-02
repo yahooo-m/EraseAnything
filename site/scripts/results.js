@@ -63,7 +63,7 @@
     const first = node('th', activeGroup.id === 'studies' ? 'Configuration' : 'Method');
     first.scope = 'col';
     heading.append(first);
-    const psnrIndex = dataset.showPsnrGain ? dataset.metrics.findIndex(metric => metric.key === 'psnr') : -1;
+    const psnrIndex = dataset.showPsnrGain ? dataset.metrics.findIndex(metric => metric.key === 'psnr' || metric.key === 'edit-psnr') : -1;
     const psnrBaseline = psnrIndex < 0 ? null : Math.max(...dataset.rows
       .filter(row => !row.ours && row.values[psnrIndex] !== null)
       .map(row => row.values[psnrIndex]));
@@ -183,7 +183,7 @@
     if (view === 'chart') makeChart();
     else settleScores();
     document.querySelector('#score-footnote').textContent = view === 'chart'
-      ? (dataset.matchedCohort === false ? 'Methods follow the order in the supplement.' : 'Methods are ordered by the selected metric.')
+      ? (dataset.matchedCohort === false ? 'Methods follow the order in preprint Table 4.' : 'Methods are ordered by the selected metric.')
       : (dataset.matchedCohort === false ? dataset.source : 'Bold marks the best displayed result in each comparison.');
   }
   function showDataset(resetMetric = false) {

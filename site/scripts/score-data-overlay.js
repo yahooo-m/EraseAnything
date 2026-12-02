@@ -1,4 +1,4 @@
-// EraseKeep-Bench mixed-overlay comparison, preprint/main.tex, Table 2 (tab:overlay_results).
+// EraseKeep-Bench mixed-overlay comparison, preprint-camera-ready/main.tex, Table 2.
 // The numbers below are displayed on the same scale as the paper.
 (() => {
   const metrics = [
@@ -18,6 +18,7 @@
     {
       id: "overlay-all",
       title: "All mixed videos",
+      showPsnrGain: true,
       description: "200 clips from 178 source groups. Each group contributes equally to the reported mean.",
       metrics,
       rows: [
@@ -33,6 +34,7 @@
     {
       id: "overlay-short",
       title: "Short mixed videos",
+      showPsnrGain: true,
       description: "180 clips lasting 8–20 seconds. Scores are averaged within source groups, then across groups.",
       metrics,
       rows: [
@@ -48,6 +50,7 @@
     {
       id: "overlay-long",
       title: "Long mixed videos",
+      showPsnrGain: true,
       description: "20 clips lasting 105–389 seconds. Scores are averaged within source groups, then across groups.",
       metrics,
       rows: [

@@ -43,32 +43,33 @@
 
 ## 主要结果
 
-下表单位均为 dB。物体移除评估每段视频所有帧的整帧 PSNR，混合覆盖层擦除评估编辑区域内的 PSNR。
+物体移除报告整帧 PSNR，混合覆盖层擦除报告编辑区域 PSNR。分数和提升量的单位均为 dB。
 
 | 评测 | 指标 | 基线方法 | EraseAnything |
 | --- | ---: | ---: | ---: |
-| ROSE · 全序列 | PSNR ↑ | ROSE · 30.87 | **34.31**（↑3.44） |
-| VOR-Eval · 全序列 | PSNR ↑ | EffectErase · 22.73 | **25.64**（↑2.92） |
+| ROSE | PSNR ↑ | EffectErase · 32.16 | **34.31**（↑2.15） |
+| VOR-Eval | PSNR ↑ | EffectErase · 23.75 | **25.64**（↑1.89） |
 | EraseKeep-Bench · 全部混合覆盖层 | Edit PSNR ↑ | ProPainter · 26.18 | **29.92** (↑3.74) |
 | EraseKeep-Bench · 短视频 | Edit PSNR ↑ | ProPainter · 26.52 | **30.32** (↑3.80) |
 | EraseKeep-Bench · 长视频 | Edit PSNR ↑ | ProPainter · 23.20 | **26.51** (↑3.31) |
 
 <details>
-<summary><strong>物体移除 · 前 81 帧对比</strong></summary>
+<summary><strong>物体移除 · ROSE 与 VOR-Eval</strong></summary>
 
-对比使用 ROSE 的 60 段和 VOR-Eval 的 43 段视频，各取前 81 帧，分辨率为 832 × 480。
+预印本表 1 比较了 ROSE 的 60 段视频和 VOR-Eval 的 43 段视频。未标记行使用完整序列，† 和 ‡ 分别表示 EffectErase 和 SVOR 论文报告的结果。
 
-| 方法 | ROSE PSNR ↑ | ROSE FVD ↓ | VOR PSNR ↑ | VOR FVD ↓ |
+| 方法 | ROSE PSNR ↑ | ROSE FVD ↓ | VOR-Eval PSNR ↑ | VOR-Eval FVD ↓ |
 | --- | ---: | ---: | ---: | ---: |
-| VACE | 20.81 | 254.1 | 17.68 | 806.5 |
-| DiffuEraser | 26.50 | 167.5 | 21.95 | 559.5 |
-| MiniMax-Remover | 26.77 | 137.8 | 21.96 | 539.4 |
-| OmniPaint | 27.57 | 809.6 | 21.51 | 1439.9 |
-| ProPainter | 27.20 | 171.0 | 21.98 | 589.0 |
-| ObjectClear | 29.54 | 742.8 | 22.58 | 1391.9 |
-| ROSE | 31.12 | 72.2 | 22.97 | 383.1 |
-| EffectErase | 32.16 | **55.6** | 23.75 | 342.9 |
-| EraseAnything | **34.31** | 60.0 | **25.39** | **323.4** |
+| VACE (1.3B) | 20.79 | 246.62 | 17.76 | 712.58 |
+| MiniMax-Remover | 26.92 | 143.98 | 21.50 | 470.18 |
+| ProPainter† | 27.20 | 171.02 | 21.98 | 589.01 |
+| OmniPaint† | 27.57 | 809.65 | 21.51 | 1439.87 |
+| DiffuEraser | 27.60 | 166.50 | 21.70 | 499.86 |
+| ObjectClear† | 29.54 | 742.83 | 22.58 | 1391.86 |
+| ROSE† | 31.12 | 72.18 | 22.97 | 383.08 |
+| SVOR‡ | 31.47 | — | — | — |
+| EffectErase† | 32.16 | **55.58** | 23.75 | 342.87 |
+| EraseAnything | **34.31** | 94.04 | **25.64** | **272.75** |
 
 </details>
 
@@ -92,7 +93,7 @@ Edit PSNR 衡量覆盖区域内的恢复质量，Keep MAE 衡量覆盖区域外�
 <details>
 <summary><strong>单一覆盖层任务 · Edit PSNR（dB）↑</strong></summary>
 
-沿用补充材料的分类评测，每个数值为该方法已完成的源视频组均值。
+与预印本表 4 一致，每个数值为该方法已完成的源视频组均值。
 
 | 方法 | 字幕 | Logo | 水印 | 横幅 |
 | --- | ---: | ---: | ---: | ---: |

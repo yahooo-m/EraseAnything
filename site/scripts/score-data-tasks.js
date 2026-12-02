@@ -1,5 +1,4 @@
-// CVPR supplementary material, paper/supp.tex, tab:supp_category_metrics.
-// Values verified against ccfa-workfiles/figures/category-metrics/data/metrics.csv.
+// Category-wise results in preprint-camera-ready/main.tex, Table 4 (tab:supp_category_metrics).
 (() => {
   const editMetrics = [
     { key: 'edit-psnr', label: 'Edit PSNR', unit: 'dB', better: 'higher', digits: 3 },
@@ -15,7 +14,7 @@
     { key: 'full-mae', label: 'Full MAE', unit: '', better: 'lower', digits: 5 },
     { key: 'full-tde', label: 'Full TDE', unit: '', better: 'lower', digits: 5 },
   ];
-  const source = 'CVPR supplement, Category-wise metrics';
+  const source = 'Preprint Table 4 · Category-wise results';
   const cohort = 'Scores average the source groups completed by each method.';
 
   window.taskEvidence = [
