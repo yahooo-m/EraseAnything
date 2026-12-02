@@ -826,7 +826,7 @@ html[data-theme="light"] .theme-sun { color: #165f4f; }
 .hero-caption { display:flex; justify-content:space-between; align-items:center; gap:.7rem; color:#e4e9f0; padding-top:.52rem; }
 .hero-player-tools { display:inline-flex; align-items:center; gap:.48rem; flex:none; }
 .hero-caption strong { font:590 .92rem/1.23 var(--display); letter-spacing:-.01em; }
-#hero-scene-no { margin-right:.6rem; color:#9dbeb6; font:.7rem/1.4 var(--mono); font-variant-numeric:tabular-nums; }
+#hero-source { margin-right:.6rem; color:#9dbeb6; font:.7rem/1.4 var(--mono); }
 .hero-caption button { width:1.9rem; height:1.73rem; }
 .hero-caption .transport-icon { width:.44rem; height:.54rem; }
 .scene-item .scene-image::after { content:""; position:absolute; bottom:0; left:0; right:0; height:2px; background:#a8efce; transform:scaleX(0); transform-origin:left; }
@@ -1126,7 +1126,7 @@ html[data-theme="light"] :is(.hero-layout .affiliations, .publication-links smal
   color: var(--muted);
 }
 html[data-theme="light"] .intro sup { color: var(--night-lavender); }
-html[data-theme="light"] :is(.edit-line, .edit-glyph, #hero-scene-no, .publication-links a[href]:hover) { color: var(--night-aqua); }
+html[data-theme="light"] :is(.edit-line, .edit-glyph, #hero-source, .publication-links a[href]:hover) { color: var(--night-aqua); }
 html[data-theme="light"] :is(.edit-caret, .hero-timeline i::before) { background: var(--night-aqua); }
 html[data-theme="light"] .hero-timeline i { background: #bbcfc6; }
 html[data-theme="light"] .intro .pill { color: var(--ink); background: #fff; border-color: var(--night-line); }

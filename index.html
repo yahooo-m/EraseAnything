@@ -40,9 +40,9 @@
   <meta name="description" content="EraseAnything is a unified video eraser for mask-guided object removal and instruction-only overlay removal. Explore real comparisons, the method, and EraseKeep-Bench.">
   <title>EraseAnything · A Unified Video Eraser</title>
   <link rel="icon" href="./assets/figures/icon.webp" type="image/webp">
-  <link rel="stylesheet" href="./site/styles/project.css?v=d03667d3ac36">
-  <script defer src="./site/scripts/opening.js?v=a783aaf39db2"></script>
-  <script defer fetchpriority="low" src="./site/scripts/explorer.js?v=ca3a33ecafcd"></script>
+  <link rel="stylesheet" href="./site/styles/project.css?v=834040f95448">
+  <script defer src="./site/scripts/opening.js?v=4e0e920e2664"></script>
+  <script defer fetchpriority="low" src="./site/scripts/explorer.js?v=9118acd79741"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -99,13 +99,13 @@
         </div>
         <figure class="hero-monitor" aria-label="Automatic erasure comparison">
           <div class="hero-footage">
-            <video id="hero-film" muted playsinline loop preload="none" poster="./assets/hero-motion/poster.webp?v=3" data-src="./assets/hero-motion/sequence.mp4?v=3" aria-label="Recorded inputs and matching EraseAnything outputs for broadcast graphics and a pedestrian crossing the plaza."></video>
-            <noscript><video controls playsinline preload="none" poster="./assets/hero-motion/poster.webp?v=3" src="./assets/hero-motion/sequence.mp4?v=3" aria-label="Opening erasure comparisons"></video></noscript>
+            <video id="hero-film" muted playsinline loop preload="none" poster="./assets/hero-motion/poster.webp?v=4" data-src="./assets/hero-motion/sequence.mp4?v=4" aria-label="A synchronized wipe reveals the removal of broadcast graphics in Natural High S4."></video>
+            <noscript><video controls playsinline preload="none" poster="./assets/hero-motion/poster.webp?v=4" src="./assets/hero-motion/sequence.mp4?v=4" aria-label="Natural High S4 erasure comparison"></video></noscript>
             <span class="footage-status" aria-hidden="true"><i></i><span id="hero-phase">Original</span></span>
           </div>
-          <div class="hero-timeline" aria-hidden="true"><i></i><i></i></div>
+          <div class="hero-timeline" aria-hidden="true"><i></i></div>
           <figcaption class="hero-caption">
-            <span><span id="hero-scene-no">01 / 02</span> <strong id="hero-name">Circle of faces</strong></span>
+            <span><a id="hero-source" href="https://www.youtube.com/watch?v=P0njSUp1WGs" aria-label="Natural High Season 4 source footage">Natural High S4</a> <strong id="hero-name">Circle of faces</strong></span>
             <span class="hero-player-tools">
               <button type="button" id="hero-play" aria-label="Play opening comparison" hidden><span class="transport-icon" aria-hidden="true"></span></button>
             </span>
@@ -116,7 +116,7 @@
       <div class="container theater-container">
         <figure class="screening-deck" id="demo" aria-labelledby="premiere-title">
           <figcaption class="deck-header">
-            <div><p id="scene-category">Natural High S4 · 现在就出发4</p><h2 id="premiere-title">Circle of faces</h2></div>
+            <div><p id="scene-category">マツコの知らない世界 · Japanese</p><h2 id="premiere-title">Hakata food tour</h2></div>
             <div class="stage-options">
               <div class="stage-modes" aria-label="Comparison layout" role="group">
                 <button type="button" data-mode="pair" aria-pressed="true">Side by side</button>
@@ -128,7 +128,7 @@
           <div class="stage-well">
             <div class="projection" id="reel-frame" data-layout="pair">
               <video id="reel-video" muted playsinline preload="none" aria-label="Synchronized footage and EraseAnything output."></video>
-              <noscript><video controls playsinline preload="none" poster="./assets/headliners/group-huddle.webp?v=2" src="./assets/headliners/group-huddle-hd.mp4" aria-label="Circle of faces: original and EraseAnything result"></video></noscript>
+              <noscript><video controls playsinline preload="none" poster="./assets/variety/hakata-food-hd.webp" src="./assets/variety/hakata-food-hd.mp4" aria-label="Hakata food tour: original and EraseAnything result"></video></noscript>
               <canvas id="reel-canvas" width="960" height="540" aria-hidden="true" hidden></canvas>
               <div class="screen-labels" aria-hidden="true"><span>Original</span><span>EraseAnything</span></div>
               <div class="wipe-mark" hidden aria-hidden="true"><span>‹ ›</span></div>
@@ -145,7 +145,7 @@
             <button type="button" id="previous-scene" aria-label="Previous scene">‹</button><button type="button" id="next-scene" aria-label="Next scene">›</button>
           </div>
         </figure>
-        <div class="deck-caption"><p id="scene-note">The caption bar gives way to large lettering across the sky. Watch the faces around the edge of the frame.</p><a id="scene-source" href="https://www.youtube.com/watch?v=P0njSUp1WGs">Source · Tencent Video</a></div>
+        <div class="deck-caption"><p id="scene-note">Watch the reaction inset and large captions disappear while the lettering on the counter stays in view.</p><a id="scene-source" href="https://www.bilibili.com/video/BV1331cz9Edz/">Source footage</a></div>
       </div>
     </section>
 

@@ -7,8 +7,8 @@
     576
   ],
   "fps": 25,
-  "frames": 192,
-  "duration_seconds": 7.68,
+  "frames": 96,
+  "duration_seconds": 3.84,
   "frame_ranges": "Zero-based, end-exclusive.",
   "local_phase_frames": {
     "original": [
@@ -40,21 +40,14 @@
         198,
         294
       ]
-    },
-    {
-      "id": "plaza-walker",
-      "film_frames": [
-        96,
-        192
-      ],
-      "pair": "assets/featured-results/plaza-walker-hd.mp4",
-      "pair_sha256": "7cb86ab6fbbd9e29a20435b49c3a3d3dccd6ce28d471499d7d718cbd414d27d4",
-      "first_pair_frame": 0,
-      "source_fps": "30000/1001",
-      "fps_conversion": "FFmpeg fps=25 applied once to the two-panel pair after trim.",
-      "first_archive_frame": 0
     }
   ],
-  "video_sha256": "3c10aaa87b1bb6c24356934c36c4d8529e8c52925743fb437df0b90a063c38b2",
-  "poster_sha256": "5166f463d6ecf6c6a2c577223901e1cfe65a1366909d9c9bea93e0450eae363e"
+  "video_sha256": "e7162ae1a57fc51c522a94745ad2d53620f84a3e7ab41bf5806e76e458cc82f9",
+  "poster_sha256": "5166f463d6ecf6c6a2c577223901e1cfe65a1366909d9c9bea93e0450eae363e",
+  "lite_video": "sequence-lite.mp4",
+  "lite_resolution": [
+    768,
+    432
+  ],
+  "lite_sha256": "a7c5bdb76037b9a02fa47bb5b79f48b29a24a1abfe53eacc4d4aa9749fb868c7"
 }

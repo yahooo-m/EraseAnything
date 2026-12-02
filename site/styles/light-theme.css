@@ -61,7 +61,7 @@ html[data-theme="light"] :is(.hero-layout .affiliations, .publication-links smal
   color: var(--muted);
 }
 html[data-theme="light"] .intro sup { color: var(--night-lavender); }
-html[data-theme="light"] :is(.edit-line, .edit-glyph, #hero-scene-no, .publication-links a[href]:hover) { color: var(--night-aqua); }
+html[data-theme="light"] :is(.edit-line, .edit-glyph, #hero-source, .publication-links a[href]:hover) { color: var(--night-aqua); }
 html[data-theme="light"] :is(.edit-caret, .hero-timeline i::before) { background: var(--night-aqua); }
 html[data-theme="light"] .hero-timeline i { background: #bbcfc6; }
 html[data-theme="light"] .intro .pill { color: var(--ink); background: #fff; border-color: var(--night-line); }

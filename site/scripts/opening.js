@@ -221,34 +221,24 @@ const pageVideos = (() => {
   const mast = document.querySelector('.mast-surface');
   const film = document.getElementById('hero-film');
   const heroPlay = document.getElementById('hero-play');
-  const bars = [...stage.querySelectorAll('.hero-timeline i')];
-  const number = document.getElementById('hero-scene-no');
+  const progress = stage.querySelector('.hero-timeline i');
   const command = document.getElementById('edit-command');
   const phase = document.getElementById('hero-phase');
-  const name = document.getElementById('hero-name');
-  const scenes = [
-    ['Circle of faces', 'Erase the broadcast graphics.'],
-    ['Crossing the plaza', 'Remove the foreground pedestrian.']
-  ];
+  const phrase = command.textContent;
   const shotDuration = 3.84;
   let manualPlay = false;
   let localPause = false;
   let frameCallback;
 
   function showTime(t) {
-    const index = Math.min(scenes.length - 1, Math.floor(t / shotDuration));
-    const local = t - index * shotDuration;
-    const [title, phrase] = scenes[index];
-    const state = local < 1.28 ? 'input' : local < 2.84 ? 'wipe' : 'result';
-    const text = film.paused || reduced.matches ? phrase : phrase.slice(0, 1 + Math.floor(local * 34));
-    if (name.textContent !== title) name.textContent = title;
+    const state = t < 1.28 ? 'input' : t < 2.84 ? 'wipe' : 'result';
+    const text = film.paused || reduced.matches ? phrase : phrase.slice(0, 1 + Math.floor(t * 34));
     if (command.textContent !== text) command.textContent = text;
     if (stage.dataset.phase !== state) {
       stage.dataset.phase = state;
       phase.textContent = {input:'Original', wipe:'Comparing', result:'EraseAnything'}[state];
     }
-    number.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(scenes.length).padStart(2, '0');
-    bars.forEach((bar, i) => bar.style.setProperty('--scene-progress', i < index ? 1 : i > index ? 0 : Math.min(local / shotDuration, 1)));
+    progress.style.setProperty('--scene-progress', Math.min(t / shotDuration, 1));
   }
   function paintFrame(_, metadata) {
     showTime(metadata.mediaTime);
