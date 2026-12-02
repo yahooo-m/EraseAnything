@@ -1,9 +1,9 @@
 (() => {
   const scenes = [
     {
-      title: 'Hakata food tour', tag: 'Japanese · TBS', category: 'マツコの知らない世界 · Japanese',
-      path: './assets/variety/hakata-food', source: 'https://www.bilibili.com/video/BV1331cz9Edz/',
-      note: 'Watch the reaction inset and large captions disappear while the lettering on the counter stays in view.'
+      title: 'Hakata grill', tag: 'Japanese · TBS', category: 'マツコの知らない世界 · Japanese',
+      path: './assets/variety/hakata-grill', source: 'https://www.bilibili.com/video/BV1331cz9Edz/',
+      note: 'Follow the edge of the grill and the wire rack beneath the blue Japanese caption.'
     },
     {
       title: 'Running Man', tag: 'Korean · SBS', category: 'Running Man · Korean',
