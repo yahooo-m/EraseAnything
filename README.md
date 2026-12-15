@@ -6,40 +6,54 @@
 
 ### A Unified Video Eraser for Objects and Overlays
 
-<p><a href="https://openreview.net/profile?id=~Deshui_Miao1">Deshui Miao</a><sup>1</sup> · <a href="https://openreview.net/profile?id=~Yun_Pei1">Yun Pei</a><sup>2</sup> · <a href="https://openreview.net/profile?id=~Xingsen_Huang1">Xingsen Huang</a><sup>3</sup> · <a href="https://openreview.net/profile?id=~Haijun_Zhang1">Haijun Zhang</a><sup>1,*</sup> · <a href="https://openreview.net/profile?id=~Xin_Li24">Xin Li</a><sup>4,5,*</sup> · <a href="https://openreview.net/profile?id=~Ming-Hsuan_Yang1">Ming-Hsuan Yang</a><sup>6</sup></p>
+<p><a href="https://openreview.net/profile?id=~Deshui_Miao1">Deshui Miao</a><sup>1</sup> · <a href="https://openreview.net/profile?id=~Yun_Pei1">Yun Pei</a><sup>2</sup> · <a href="https://openreview.net/profile?id=~Xingsen_Huang1">Xingsen Huang</a><sup>3</sup> · <a href="https://openreview.net/profile?id=~Haijun_Zhang1">Haijun Zhang</a><sup>1,*</sup> · <a href="https://openreview.net/profile?id=~Xin_Li24">Xin Li</a><sup>4,*</sup> · <a href="https://openreview.net/profile?id=~Ming-Hsuan_Yang1">Ming-Hsuan Yang</a><sup>5</sup></p>
 <p><sup>1</sup> Harbin Institute of Technology, Shenzhen · <sup>2</sup> Sun Yat-sen University, Shenzhen Campus · <sup>3</sup> Hainan University<br>
-<sup>4</sup> Peng Cheng Laboratory · <sup>5</sup> Pazhou Lab · <sup>6</sup> University of California, Merced</p>
+<sup>4</sup> Pengcheng Laboratory · <sup>5</sup> University of California, Merced</p>
 
 <p><sup>*</sup> Corresponding authors</p>
 
 <p>
-  <a href="https://yahooo-m.github.io/EraseAnything/"><img alt="EraseAnything project page" src="https://img.shields.io/badge/Project_page-Visit-34766a"></a>
-  <a href="https://yahooo-m.github.io/EraseAnything/assets/film/promo.mp4"><img alt="Promotional trailer" src="https://img.shields.io/badge/Trailer-1m14s-2f756a"></a>
-  <a href="https://yahooo-m.github.io/EraseAnything/assets/film/research-film.mp4"><img alt="Narrated research film" src="https://img.shields.io/badge/Research_film-Video-476893"></a>
-  <a href="assets/results.csv"><img alt="Benchmark results in CSV" src="https://img.shields.io/badge/Results-CSV-725a91"></a>
-  <a href="#release-status"><img alt="Research code pending release" src="https://img.shields.io/badge/Code-Pending_release-5c636c"></a>
+  <a href="https://arxiv.org/abs/2612.20776"><img alt="Paper on arXiv" src="https://img.shields.io/badge/arXiv-2612.20776-b31b1b"></a>
+  <a href="https://yahooo-m.github.io/EraseAnything/"><img alt="Project page and interactive demos" src="https://img.shields.io/badge/Project_page-Demos-127763"></a>
+  <a href="https://huggingface.co/papers/2612.20776"><img alt="Hugging Face Daily Papers" src="https://img.shields.io/badge/Hugging_Face-Daily_Papers-ffce52"></a>
+  <a href="assets/results.csv"><img alt="Benchmark results in CSV" src="https://img.shields.io/badge/Results-CSV-4560a4"></a>
 </p>
 
 <strong>English</strong> · <a href="README_zh-CN.md">简体中文</a>
 
 </div>
 
-An object mask can miss a reflection. An instruction to erase subtitles gives no pixel locations. **EraseAnything** uses either cue to select a target and learns from paired clean videos which pixels need to change. One model removes objects and screen overlays in four generation steps.
+**EraseAnything** removes objects and overlays with one video model in four generation steps. Select a pedestrian with a mask and the model can also erase the shadow outside it. Ask it to remove subtitles and it finds the text without a box or mask.
 
 <p align="center">
-  <a href="assets/hero-motion/sequence.mp4"><img src="assets/headliners/group-huddle.webp" width="800" alt="Broadcast graphics over a circle of faces. Original on the left, EraseAnything on the right."></a>
+  <a href="https://yahooo-m.github.io/EraseAnything/#demo"><img src="assets/readme/teaser.webp" width="800" alt="Six before-and-after clips showing object removal and multilingual overlay removal"></a>
+</p>
+<p align="center">
+  <a href="https://yahooo-m.github.io/EraseAnything/#demo">Interactive comparisons</a> · <a href="https://yahooo-m.github.io/EraseAnything/assets/film/promo.mp4">Trailer</a> · <a href="https://yahooo-m.github.io/EraseAnything/assets/film/research-film.mp4">Narrated walkthrough</a> · <a href="https://yahooo-m.github.io/EraseAnything/#results">Results by task</a>
 </p>
 
-## Highlights
+## Release plan
 
-- **Erase beyond the mask.** Differences between source and clean videos give extra weight to associated changes such as shadows and reflections.
-- **Localize overlays from an instruction.** A training-only occupancy head teaches the generator to locate subtitles, logos, watermarks and banners. At inference, the user supplies a text instruction.
-- **Measure what stays.** EraseKeep-Bench pairs 200 backgrounds with six variants each, including clean controls. Exact overlay supports let it score reconstruction under the overlay separately from preservation elsewhere.
+- [x] [Paper](https://arxiv.org/abs/2612.20776), [project page](https://yahooo-m.github.io/EraseAnything/) and video comparisons
+- [x] [Benchmark results and ablations](assets/results.csv)
+- [ ] Research code and setup instructions
+- [ ] Usage examples for mask-guided object removal and instruction-based overlay removal
 
-## Release status
+## How it works
 
-- [x] Project page source, [trailer](assets/film/promo.mp4), narrated [research film](assets/film/research-film.mp4) and [benchmark results](assets/results.csv)
-- [ ] **Research code — pending release**
+The cue selects a target. Paired clean videos reveal the full extent of the edit, including shadows and reflections. During training, the model gives extra weight to these changes and learns to locate overlays through an auxiliary occupancy head.
+
+Asymmetric attention lets the reconstruction stream read the source and selection while keeping both independent of the evolving prediction. Training connects all four Euler updates so the final reconstruction error also guides the earlier steps.
+
+<img src="assets/figures/method.webp" width="900" alt="Conditioning streams, four Euler updates and training supervision">
+
+[Localization across frames](assets/figures/occupancy-early.webp) · [Four-step reconstruction](assets/figures/sampling.webp)
+
+## EraseKeep-Bench
+
+Each of 200 background videos has six variants covering subtitles, logos, watermarks, banners, mixed overlays and a clean control. These 1,200 clips span nine languages. Exact overlay masks separate the quality of the recovered pixels from changes to the surrounding scene. The clean controls test whether the model alters a video when there is nothing to erase.
+
+[Explore benchmark construction](https://yahooo-m.github.io/EraseAnything/#benchmark)
 
 ## Performance at a glance
 
@@ -93,7 +107,7 @@ Edit PSNR measures recovery under the overlay. Keep MAE measures background erro
 <details>
 <summary><strong>Individual overlay tasks · Edit PSNR (dB) ↑</strong></summary>
 
-Each value is the mean over the source groups completed by that method, as reported in preprint Table 4.
+Table 4 reports the mean over the source groups each method completed.
 
 | Method | Subtitle | Logo | Watermark | Banner |
 | --- | ---: | ---: | ---: | ---: |
@@ -109,20 +123,17 @@ Each value is the mean over the source groups completed by that method, as repor
 
 [Browse all metrics, controls and ablations (CSV)](assets/results.csv)
 
-## Method
-
-The reconstruction stream reads the source video and selection through asymmetric attention. Training differentiates through the four Euler updates used at inference, so the loss on the final video also updates the earlier predictions.
-
-<img src="assets/figures/method.webp" width="900" alt="EraseAnything architecture with condition encoding, asymmetric attention and four Euler updates.">
-
-
 ## Citation
 
 ```bibtex
 @misc{miao2026eraseanything,
-  title  = {EraseAnything: A Unified Video Eraser for Objects and Overlays},
-  author = {Miao, Deshui and Pei, Yun and Huang, Xingsen and
-            Zhang, Haijun and Li, Xin and Yang, Ming-Hsuan},
-  year   = {2026}
+  title         = {EraseAnything: A Unified Video Eraser for Objects and Overlays},
+  author        = {Miao, Deshui and Pei, Yun and Huang, Xingsen and
+                   Zhang, Haijun and Li, Xin and Yang, Ming-Hsuan},
+  year          = {2026},
+  eprint        = {2612.20776},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.20776}
 }
 ```

@@ -26,12 +26,10 @@
     "provenance": {
       "case_id": "ROSE/light_source/example-3.mp4",
       "input": "UnderEraser/dataset/ROSE/Benchmark/light_source/Unedited/example-3.mp4",
-      "output": "outputs/benchmark_object_step16000_20261106/samples/ROSE/light_source/example-3/prediction.mp4",
       "input_sha256": "2dcfa94e28a1f3c4e1d35cc6318d9e20e7e771d3c8eee51e4a432f971402b2a6",
       "output_sha256": "a88c19335bb7f413f6cbc6b641c74dfdf5e7336a76e73277fbdc409726f60746",
       "comparison_panel_crop": null,
-      "first_frame_zero_based": 0,
-      "catalog": "outputs/benchmark_object_step16000_20261106/samples/ROSE/light_source/example-3/inference.json"
+      "first_frame_zero_based": 0
     }
   },
   {
@@ -60,15 +58,13 @@
     },
     "provenance": {
       "input": "results/行进大湾区-广东卫视的标_compare.mp4",
-      "output": "results/行进大湾区-广东卫视的标_compare.mp4",
       "comparison_panel_crop": [
         2560,
         720,
         0,
         72
       ],
-      "first_frame_zero_based": 234,
-      "catalog": "film_20261123_v8/public/media/local-broadcast-provenance.json"
+      "first_frame_zero_based": 234
     },
     "hd_pair": {
       "video": "harbor-hd.mp4",
@@ -107,10 +103,8 @@
     },
     "provenance": {
       "input": "promo/public/media/reflection-source.mp4",
-      "output": "promo/public/media/reflection-result.mp4",
       "comparison_panel_crop": null,
-      "first_frame_zero_based": 0,
-      "catalog": "promo/work/media_manifest.json"
+      "first_frame_zero_based": 0
     }
   },
   {
@@ -139,10 +133,8 @@
     },
     "provenance": {
       "input": "film_20261123_v8/public/media/application/hindi-source.mp4",
-      "output": "film_20261123_v8/public/media/application/hindi-result.mp4",
       "comparison_panel_crop": null,
-      "first_frame_zero_based": 0,
-      "catalog": "film_20261123_v8/public/media/application/pair-provenance.json"
+      "first_frame_zero_based": 0
     }
   },
   {
@@ -166,7 +158,6 @@
     "provenance": {
       "input": "promo/public/media/object-boat-source.mp4",
       "prediction": "promo/public/media/object-boat-result.mp4",
-      "catalog": "promo/public/media/object-boat-manifest.json",
       "first_frame": 18,
       "end_frame_exclusive": 126
     }
